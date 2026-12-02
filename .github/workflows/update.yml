@@ -38,7 +38,9 @@ jobs:
         run: node scripts/update.mjs
       - name: OP.GG 티어 갱신 (매주 목요일)
         if: github.event.schedule == '7 4 * * 4' || (github.event_name == 'workflow_dispatch' && inputs.opgg)
-        run: node scripts/opgg.mjs
+        run: |
+          node scripts/opgg.mjs
+          node scripts/matchups.mjs
       - name: 바뀐 데이터 저장
         run: |
           git config user.name "patch-bot"
