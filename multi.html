@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>멀티서치 · 롤 패치 알리미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:18px;margin-bottom:10px}
+textarea{width:100%;min-height:220px;resize:vertical;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:12px 14px;font-size:15px;line-height:1.6}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:0 12px;font-weight:700}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.pl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--panel2)}
+.pl .n{color:var(--dim);font-weight:700;text-align:center}
+.pl b{overflow-wrap:anywhere}.pl b span{color:var(--soft);font-weight:400}
+.pl .ln{display:flex;gap:6px}
+.pl a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.pl a:hover{border-color:var(--accent)}
+.msg{font-size:14px;color:var(--good);margin-top:10px;min-height:1.6em}
+.help{color:var(--soft);font-size:14px;margin:0}
+.help code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:13px}
+@media(max-width:760px){.box{grid-template-columns:minmax(0,1fr)}.pl li{grid-template-columns:minmax(0,1fr)}.pl .n{display:none}}
+</style>
+</head>
+<body>
+<header class="bar gut"><div class="wrap">
+ <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 9v12l-12 7L3 21V9z" fill="#fff"/><path d="M15 8v8l6 3" stroke="#5383e8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>롤 패치 알리미</a>
+ <nav class="topnav" aria-label="메뉴"><a href="./">홈·티어</a><a href="wiki.html">백과</a><a href="multi.html" aria-current="page">멀티서치</a><a href="records.html">전적·랭킹</a></nav>
+</div></header>
+
+<main class="gut"><div class="wrap">
+ <h1 class="pt">멀티서치</h1>
+ <p class="lead">게임 로비 채팅을 그대로 붙여넣으면 같은 팀 플레이어를 뽑아서 전적 사이트로 바로 연결해 드려요.</p>
+ <div class="box">
+  <section class="card">
+   <h2>로비 채팅 붙여넣기</h2>
+   <label class="vh" for="txt">로비 채팅 또는 플레이어 이름</label>
+   <textarea id="txt" spellcheck="false" placeholder="예)
+소환사이름 #KR1님이 로비에 참가하셨습니다.
+다른소환사 #KR1님이 로비에 참가하셨습니다.
+
+또는 이름#태그를 쉼표나 줄바꿈으로 나눠서 입력"></textarea>
+   <div class="row2"><label class="vh" for="reg">지역</label><select id="reg"></select><button class="btn ghost" id="clr" type="button">지우기</button></div>
+   <p class="help" style="margin-top:12px">로비에서 채팅 창 내용을 전체 선택(<code>Ctrl+A</code>)·복사(<code>Ctrl+C</code>)해서 붙여넣으면 돼요. 태그를 안 적으면 지역 기본 태그(KR1 등)를 붙여요.</p>
+  </section>
+  <section class="card">
+   <h2 id="cnt">찾은 플레이어</h2>
+   <ul class="pl" id="pl"></ul>
+   <div class="row2"><button class="btn" id="ms" type="button">OP.GG 멀티서치로 한 번에 보기</button></div>
+   <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+ </div>
+ <p class="note">전적 정보는 OP.GG·U.GG에서 보여줘요. 우리 사이트 안에서 바로 보는 전적은 '전적·랭킹' 메뉴에서 준비 중이에요.</p>
+</div></main>
+<footer class="gut foot"><div class="wrap">비공식 팬 사이트이며 Riot Games와 관련이 없고, Riot Games가 보증하거나 후원하지 않습니다.</div></footer>
+
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// [사이트 표시, OP.GG 지역, U.GG 지역, 기본 태그]
+const REG=[["KR","kr","kr","KR1"],["JP","jp","jp1","JP1"],["NA","na","na1","NA1"],["EUW","euw","euw1","EUW"],["EUNE","eune","eun1","EUNE"],["OCE","oce","oc1","OC1"],["BR","br","br1","BR1"],["TR","tr","tr1","TR1"],["VN","vn","vn2","VN2"],["TW","tw","tw2","TW2"],["SG","sg","sg2","SG2"]];
+const T=document.getElementById("txt"),R=document.getElementById("reg"),P=document.getElementById("pl"),M=document.getElementById("msg");
+R.innerHTML=REG.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
+try{const s=localStorage.getItem("lolpatch.multireg");if(s&&REG[s])R.value=s}catch(e){}
+let players=[];
+function parse(text){
+ const out=[],seen=new Set(),reg=REG[R.value];
+ const lines=text.split(/\n|,|，/).map(s=>s.trim()).filter(Boolean);
+ for(let l of lines){
+  l=l.replace(/\s*님이\s*(로비에\s*)?(참가|입장|들어왔|나갔).*$/,"").replace(/\s+(joined|left) the lobby.*$/i,"").trim();
+  if(!l||/^(로비|lobby)/i.test(l))continue;
+  const m=l.match(/^(.+?)\s*#\s*([^\s#]{2,5})$/);
+  let name=(m?m[1]:l).trim(),tag=(m?m[2]:reg[3]).trim();
+  if(name.length<2||name.length>16)continue;
+  const k=(name+"#"+tag).toLowerCase().replace(/\s/g,"");if(seen.has(k))continue;seen.add(k);
+  out.push({name,tag});if(out.length>=10)break}
+ return out}
+function draw(){
+ players=parse(T.value);const reg=REG[R.value];
+ document.getElementById("cnt").textContent=`찾은 플레이어 ${players.length}명`;
+ P.innerHTML=players.length?players.map((p,i)=>{const op=`https://op.gg/lol/summoners/${reg[1]}/${encodeURIComponent(p.name)}-${encodeURIComponent(p.tag)}`;
+  const ug=`https://u.gg/lol/profile/${reg[2]}/${encodeURIComponent(p.name)}-${encodeURIComponent(p.tag.toLowerCase())}/overview`;
+  return `<li><span class="n">${i+1}</span><b>${esc(p.name)} <span>#${esc(p.tag)}</span></b><span class="ln"><a href="${op}" target="_blank" rel="noopener">OP.GG</a><a href="${ug}" target="_blank" rel="noopener">U.GG</a></span></li>`}).join(""):`<li><span></span><span style="color:var(--soft)">왼쪽에 로비 채팅이나 이름#태그를 넣어 주세요.</span><span></span></li>`;
+ document.getElementById("ms").disabled=!players.length;M.textContent=""}
+T.addEventListener("input",draw);
+R.addEventListener("change",()=>{try{localStorage.setItem("lolpatch.multireg",R.value)}catch(e){}draw()});
+document.getElementById("clr").addEventListener("click",()=>{T.value="";draw();T.focus()});
+document.getElementById("ms").addEventListener("click",async()=>{
+ const reg=REG[R.value],list=players.map(p=>`${p.name}#${p.tag}`).join(", ");
+ let copied=false;try{await navigator.clipboard.writeText(list);copied=true}catch(e){}
+ window.open(`https://op.gg/lol/multisearch/${reg[1]}`,"_blank","noopener");
+ M.textContent=copied?"플레이어 목록을 복사했어요. 열린 OP.GG 멀티서치 칸에 붙여넣기(Ctrl+V) 하세요.":`이 목록을 OP.GG 멀티서치 칸에 붙여넣으세요: ${list}`});
+draw();
+}
+</script>
+</body>
+</html>

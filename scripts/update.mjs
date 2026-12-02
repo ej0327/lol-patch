@@ -47,6 +47,43 @@ try {
   console.log(`이름표 ${Object.keys(names).length}개 저장`);
 } catch (e) { console.log("이름표 만들기 실패:", e.message); }
 
+// 2-2) 백과·사전용 데이터 (챔피언 스킬·능력치, 아이템, 룬, 소환사 주문) → data/dd/
+try {
+  const G = f => get(`https://ddragon.leagueoflegends.com/cdn/${version}/data/ko_KR/${f}`);
+  const clean = h => String(h || "")
+    .replace(/<br\s*\/?>/gi, "\n").replace(/<li>/gi, "\n· ").replace(/<\/(p|li|mainText|stats|passive|active|rules)>/gi, "\n")
+    .replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+  await fs.mkdir(new URL("dd/", DATA), { recursive: true });
+  const DD = new URL("dd/", DATA);
+  const put = (f, v) => fs.writeFile(new URL(f, DD), JSON.stringify(v) + "\n");
+
+  const full = await G("championFull.json");
+  const S = ["hp", "hpperlevel", "mp", "mpperlevel", "armor", "armorperlevel", "spellblock", "spellblockperlevel", "attackdamage", "attackdamageperlevel", "attackspeed", "attackspeedperlevel", "attackrange", "movespeed", "hpregen", "mpregen"];
+  const champs = Object.values(full.data).map(c => ({
+    id: c.id, name: c.name, title: c.title, tags: c.tags, partype: c.partype, info: c.info,
+    stats: Object.fromEntries(S.map(k => [k, c.stats[k]])),
+    passive: { name: c.passive.name, desc: clean(c.passive.description) },
+    spells: c.spells.map((sp, i) => ({ key: "QWER"[i], name: sp.name, desc: clean(sp.description), cooldown: sp.cooldownBurn, cost: sp.costBurn, range: sp.rangeBurn, maxrank: sp.maxrank }))
+  })).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+  await put("champions.json", { version, champions: champs });
+
+  const it = await G("item.json"), seenName = new Set(), items = [];
+  for (const [id, x] of Object.entries(it.data).sort((a, b) => +a[0] - +b[0])) {
+    if (!x.maps?.["11"] || x.gold?.purchasable === false || x.inStore === false || x.requiredChampion || x.requiredAlly || seenName.has(x.name) || +id >= 10000) continue;
+    seenName.add(x.name);
+    items.push({ id, name: x.name, plain: x.plaintext || "", desc: clean(x.description), gold: x.gold.total, sell: x.gold.sell, from: x.from || [], into: (x.into || []).filter(i => it.data[i]?.maps?.["11"]), tags: x.tags || [], depth: x.depth || 1 });
+  }
+  await put("items.json", { version, items });
+
+  const rr = await G("runesReforged.json");
+  await put("runes.json", { version, trees: rr.map(t => ({ id: t.id, key: t.key, name: t.name, slots: t.slots.map(s => s.runes.map(r => ({ id: r.id, name: r.name, desc: clean(r.shortDesc) }))) })) });
+
+  const sm = await G("summoner.json");
+  const spells = Object.values(sm.data).filter(s => s.modes?.includes("CLASSIC") || s.modes?.includes("ARAM")).map(s => ({ id: s.id, name: s.name, desc: clean(s.description), cooldown: s.cooldownBurn, level: s.summonerLevel, modes: s.modes })).sort((a, b) => a.level - b.level);
+  await put("spells.json", { version, spells });
+  console.log(`백과 데이터: 챔피언 ${champs.length}, 아이템 ${items.length}, 룬 계열 ${rr.length}, 주문 ${spells.length}`);
+} catch (e) { console.log("백과 데이터 만들기 실패:", e.message); }
+
 // 3) 패치 일정 갱신 (실패하면 기존 일정 유지)
 const schedule = await readJSON("schedule.json", { patches: [] });
 try {

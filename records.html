@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>전적·랭킹 · 롤 패치 알리미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.tabs2{display:flex;gap:4px;margin:20px 0 16px}
+.tabs2 a{padding:10px 18px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--soft);font-weight:700;text-decoration:none}
+.tabs2 a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+form.sf{display:flex;gap:8px;flex-wrap:wrap}
+form.sf select,form.sf input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:0 12px}
+form.sf input{flex:1 1 260px;font-size:16px}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+.err{color:var(--bad);margin:10px 0 0;font-size:14px}
+.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.who h2{font-size:26px;overflow-wrap:anywhere}.who h2 span{color:var(--soft);font-weight:400;font-size:18px}
+.who p{margin:4px 0 0;color:var(--soft)}
+.lg h3{font-size:14px;color:var(--soft);font-family:var(--text);font-weight:700}
+.lg .t{font:800 22px var(--display);margin:6px 0 2px}.lg .s{color:var(--soft);font-size:14px}
+.bar2{height:6px;border-radius:3px;background:var(--bad);overflow:hidden;margin-top:8px}.bar2 i{display:block;height:100%;background:var(--accent)}
+.ml{display:grid;gap:8px;margin-top:16px}
+.m{display:grid;grid-template-columns:92px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);border-left:6px solid var(--bad)}
+.m.w{border-left-color:var(--accent);background:#1b2540}.m.r{border-left-color:var(--dim)}
+.m .q b{display:block;font-size:14px}.m .q span{display:block;font-size:12px;color:var(--soft)}
+.m .res{font-weight:800;font-size:14px}.m.w .res{color:var(--accent)}.m .res{color:var(--bad)}.m.r .res{color:var(--soft)}
+.m .c{display:flex;gap:10px;align-items:center}
+.mono{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:800 18px var(--display);background:var(--panel2);border:1px solid var(--line)}
+.m .c b{display:block}.m .c span{font-size:13px;color:var(--soft)}
+.kda b{font:800 18px var(--display)}.kda b i{font-style:normal;color:var(--bad)}.kda span{display:block;font-size:13px;color:var(--soft)}
+.its{display:flex;flex-wrap:wrap;gap:4px}.its span{font-size:12px;padding:2px 7px;border-radius:6px;background:var(--panel2);color:#c9cfdc}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--soft);font-size:13px;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.n{color:var(--soft);width:3em}td b{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.setup ol{margin:10px 0 0;padding-left:1.3em}.setup li{margin:6px 0}
+.state{color:var(--soft);padding:20px 0}
+@media(max-width:900px){.prof{grid-template-columns:minmax(0,1fr)}.m{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.m .its{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="bar gut"><div class="wrap">
+ <a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 27 9v12l-12 7L3 21V9z" fill="#fff"/><path d="M15 8v8l6 3" stroke="#5383e8" stroke-width="3" fill="none" stroke-linecap="round"/></svg>롤 패치 알리미</a>
+ <nav class="topnav" aria-label="메뉴"><a href="./">홈·티어</a><a href="wiki.html">백과</a><a href="multi.html">멀티서치</a><a href="records.html" aria-current="page">전적·랭킹</a></nav>
+</div></header>
+
+<main class="gut"><div class="wrap">
+ <nav class="tabs2" aria-label="전적 메뉴"><a href="#search" data-v="search">전적 검색</a><a href="#rank" data-v="rank">챌린저 랭킹</a></nav>
+ <div id="view"><p class="state">불러오는 중…</p></div>
+</div></main>
+<footer class="gut foot"><div class="wrap">비공식 팬 사이트이며 Riot Games와 관련이 없고, Riot Games가 보증하거나 후원하지 않습니다. 전적 정보는 Riot Games API를 통해 가져옵니다.</div></footer>
+
+<script>
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V=document.getElementById("view");
+const REG=[["kr","KR","KR1"],["jp","JP","JP1"],["na","NA","NA1"],["euw","EUW","EUW"],["eune","EUNE","EUNE"],["oce","OCE","OC1"],["br","BR","BR1"],["tr","TR","TR1"],["vn","VN","VN2"],["tw","TW","TW2"],["sg","SG","SG2"]];
+const QUEUE={420:"솔로 랭크",440:"자유 랭크",400:"일반",430:"일반",490:"빠른 대전",450:"칼바람 나락",2400:"아수라장",1700:"아레나",1900:"우르프",900:"우르프"};
+const TIER={IRON:"아이언",BRONZE:"브론즈",SILVER:"실버",GOLD:"골드",PLATINUM:"플래티넘",EMERALD:"에메랄드",DIAMOND:"다이아몬드",MASTER:"마스터",GRANDMASTER:"그랜드마스터",CHALLENGER:"챌린저"};
+let API="",CH={},IT={};
+const get=f=>fetch(f+"?v="+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).catch(()=>null);
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`${m}분 전`:m<1440?`${Math.round(m/60)}시간 전`:`${Math.round(m/1440)}일 전`};
+const dur=s=>`${Math.floor(s/60)}분 ${s%60}초`;
+
+function setup(){V.innerHTML=`<div class="card setup"><h2 style="font-size:20px">사이트 안 전적 보기는 준비 중이에요</h2>
+ <p style="color:var(--soft);margin:8px 0 0">라이엇 API 키를 연결하면 이 화면에서 바로 전적과 랭킹을 볼 수 있어요. 그 전까지는 아래 버튼으로 OP.GG에서 확인하세요.</p>
+ ${searchForm()}<p class="err" id="er" hidden></p></div>`;bindForm(true)}
+function searchForm(){return `<form class="sf" id="sf" style="margin-top:14px"><label class="vh" for="rg">지역</label><select id="rg">${REG.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}</select>
+ <label class="vh" for="nm">플레이어 이름#태그</label><input id="nm" placeholder="플레이어 이름 + #KR1" autocomplete="off" spellcheck="false"><button class="btn">검색</button></form>`}
+function bindForm(linkOnly){
+ const f=document.getElementById("sf"),rg=document.getElementById("rg"),nm=document.getElementById("nm"),er=document.getElementById("er");
+ try{const s=localStorage.getItem("lolpatch.region");if(s&&REG.some(r=>r[0]===s))rg.value=s}catch(e){}
+ f.addEventListener("submit",e=>{e.preventDefault();const r=REG.find(x=>x[0]===rg.value);let [n,t]=nm.value.split("#");n=(n||"").trim();t=(t||"").trim()||r[2];
+  if(!n){er.textContent="플레이어 이름을 입력해 주세요.";er.hidden=false;return}
+  try{localStorage.setItem("lolpatch.region",rg.value)}catch(e){}
+  if(linkOnly){window.open(`https://op.gg/lol/summoners/${r[0]}/${encodeURIComponent(n)}-${encodeURIComponent(t)}`,"_blank","noopener");return}
+  location.hash=`u=${encodeURIComponent(n)}~${encodeURIComponent(t)}&r=${r[0]}`})}
+
+async function search(name,tag,region){
+ V.innerHTML=`<div class="card">${searchForm()}<p class="err" id="er" hidden></p></div><div id="out">${name?`<p class="state">${esc(name)}#${esc(tag)} 전적을 불러오는 중…</p>`:""}</div>`;bindForm(false);
+ if(name){document.getElementById("nm").value=`${name}#${tag}`;document.getElementById("rg").value=region}
+ if(!name)return;
+ const O=document.getElementById("out");
+ let d;try{const r=await fetch(`${API}/summoner?name=${encodeURIComponent(name)}&tag=${encodeURIComponent(tag)}&region=${region}`);d=await r.json();if(!r.ok)throw new Error(d.error||"오류")}
+ catch(e){O.innerHTML=`<p class="err">${esc(e.message||"전적을 불러오지 못했어요.")}</p>`;return}
+ const lg=q=>d.leagues.find(l=>l.queue===q);
+ const lgCard=(t,l)=>{if(!l)return `<div class="card lg"><h3>${t}</h3><div class="t">랭크 없음</div><div class="s">이번 시즌 배치 전이에요</div></div>`;
+  const wr=Math.round(l.wins/(l.wins+l.losses)*100);
+  return `<div class="card lg"><h3>${t}</h3><div class="t">${esc(TIER[l.tier]||l.tier)} ${["MASTER","GRANDMASTER","CHALLENGER"].includes(l.tier)?"":esc(l.rank)} · ${l.lp} LP</div><div class="s">${l.wins}승 ${l.losses}패 · 승률 ${wr}%</div><div class="bar2"><i style="width:${wr}%"></i></div></div>`};
+ const cn=id=>CH[id]||id, inm=id=>IT[id]||"";
+ O.innerHTML=`<div class="prof"><div class="card who"><h2>${esc(d.name)} <span>#${esc(d.tag)}</span></h2><p>레벨 ${esc(d.level??"-")} · ${esc(region.toUpperCase())} · ${ago(d.fetchedAt)} 갱신</p></div>${lgCard("솔로 랭크",lg("RANKED_SOLO_5x5"))}${lgCard("자유 랭크",lg("RANKED_FLEX_SR"))}</div>
+ <div class="ml">${d.matches.map(m=>{const ratio=m.d?((m.k+m.a)/m.d).toFixed(2):"Perfect";const items=m.items.filter(Boolean).map(inm).filter(Boolean);
+  return `<article class="m ${m.remake?"r":m.win?"w":""}"><div class="q"><b>${esc(QUEUE[m.queue]||m.mode)}</b><span>${ago(m.start)}</span><span class="res">${m.remake?"다시하기":m.win?"승리":"패배"}</span><span>${dur(m.duration)}</span></div>
+   <div class="c"><span class="mono" aria-hidden="true">${esc(cn(m.champion).charAt(0))}</span><div><b>${esc(cn(m.champion))}</b><span>${m.champLevel}레벨</span></div></div>
+   <div class="kda"><b>${m.k} / <i>${m.d}</i> / ${m.a}</b><span>KDA ${ratio} · 킬관여 ${m.kp}%</span><span>CS ${m.cs} (${(m.cs/(m.duration/60)).toFixed(1)}) · 시야 ${m.vision}</span></div>
+   <div class="its">${items.map(n=>`<span>${esc(n)}</span>`).join("")||'<span>아이템 정보 없음</span>'}</div></article>`}).join("")||'<p class="state">최근 게임이 없어요.</p>'}</div>`;
+}
+async function rank(){
+ V.innerHTML=`<div class="card"><form class="sf" id="rf"><label class="vh" for="rr">지역</label><select id="rr">${REG.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}</select>
+  <label class="vh" for="rq">큐</label><select id="rq"><option value="solo">솔로 랭크</option><option value="flex">자유 랭크</option></select></form><div id="rk" style="margin-top:14px"><p class="state">불러오는 중…</p></div></div>`;
+ const rr=document.getElementById("rr"),rq=document.getElementById("rq");
+ try{const s=localStorage.getItem("lolpatch.region");if(s&&REG.some(r=>r[0]===s))rr.value=s}catch(e){}
+ const go=async()=>{const K=document.getElementById("rk");K.innerHTML='<p class="state">불러오는 중…</p>';
+  try{const r=await fetch(`${API}/ranking?region=${rr.value}&queue=${rq.value}`);const d=await r.json();if(!r.ok)throw new Error(d.error);
+   K.innerHTML=`<div class="scroll"><table><thead><tr><th>#</th><th>플레이어</th><th>LP</th><th>승/패</th><th>승률</th></tr></thead><tbody>${d.entries.map(e=>`<tr><td class="n">${e.rank}</td><td><b>${esc(e.name||"(이름 비공개)")}</b>${e.tag?` <span style="color:var(--soft)">#${esc(e.tag)}</span>`:""}</td><td>${e.lp}</td><td>${e.wins}승 ${e.losses}패</td><td>${Math.round(e.wins/(e.wins+e.losses)*100)}%</td></tr>`).join("")}</tbody></table></div><p class="note">${ago(d.fetchedAt)} 기준 · 1시간마다 새로 불러와요</p>`}
+  catch(e){K.innerHTML=`<p class="err">${esc(e.message||"랭킹을 불러오지 못했어요.")}</p>`}};
+ rr.addEventListener("change",go);rq.addEventListener("change",go);go();
+}
+function route(){const h=location.hash.slice(1);const v=h.startsWith("rank")?"rank":"search";
+ document.querySelectorAll(".tabs2 a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v?"page":"false"));
+ if(!API){if(v==="rank")V.innerHTML='<div class="card"><p class="state">챌린저 랭킹은 라이엇 API 키를 연결하면 보여요.</p></div>';else setup();return}
+ if(v==="rank")return rank();
+ const p=new URLSearchParams(h);const u=p.get("u");
+ if(u){const [n,t]=u.split("~");search(n,t||"KR1",p.get("r")||"kr")}else search()}
+(async()=>{
+ const [cfg,ch,it]=await Promise.all([get("data/config.json"),get("data/dd/champions.json"),get("data/dd/items.json")]);
+ API=(cfg&&typeof cfg.api==="string"&&cfg.api.startsWith("https://"))?cfg.api.replace(/\/$/,""):"";
+ if(ch)for(const c of ch.champions)CH[c.id]=c.name;
+ if(it)for(const i of it.items)IT[i.id]=i.name;
+ addEventListener("hashchange",route);route();
+})();
+}
+</script>
+</body>
+</html>
