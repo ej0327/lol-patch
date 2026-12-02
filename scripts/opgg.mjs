@@ -42,7 +42,7 @@ for (const m of u.matchAll(re)) {
   try {
     weak = JSON.parse(ctr).filter(c => c.play > 0).slice(0, 3).map(c => ({ name: fix(c.key, c.name), wr: r1(c.win / c.play * 100) }));
   } catch {}
-  roles[lane].push({ name: fix(key, name), tier: String(tier), rank: +rank, wr: r1(+wr), pick: r1(+pick), ban: r1(+ban), counters: { weak } });
+  roles[lane].push({ name: fix(key, name), key, tier: String(tier), rank: +rank, wr: r1(+wr), pick: r1(+pick), ban: r1(+ban), rr: Math.round(+roleRate * 100), counters: { weak } });
 }
 
 const total = Object.values(roles).reduce((n, a) => n + a.length, 0);
