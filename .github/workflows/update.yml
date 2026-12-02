@@ -3,9 +3,15 @@ name: 패치 확인 및 사이트 배포
 on:
   schedule:
     - cron: "17 3 * * *"   # 매일 한국 시간 낮 12시 17분
+    - cron: "7 4 * * 4"    # 매주 목요일 한국 시간 오후 1시 7분: OP.GG 티어 갱신
   push:
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      opgg:
+        description: "OP.GG 티어도 지금 갱신"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -30,6 +36,9 @@ jobs:
       - name: 라이엇 공식 데이터 확인
         id: check
         run: node scripts/update.mjs
+      - name: OP.GG 티어 갱신 (매주 목요일)
+        if: github.event.schedule == '7 4 * * 4' || (github.event_name == 'workflow_dispatch' && inputs.opgg)
+        run: node scripts/opgg.mjs
       - name: 바뀐 데이터 저장
         run: |
           git config user.name "patch-bot"
