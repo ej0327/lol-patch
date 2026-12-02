@@ -114,6 +114,19 @@ table.tt{width:100%;border-collapse:collapse;font-size:15px}
 .qn{padding:10px;color:var(--soft);font-size:14px}
 .tabs .sep{width:1px;background:var(--line);margin:6px 4px}
 .ctr.one{grid-template-columns:minmax(0,1fr)}
+.bld{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px}
+.bh{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+.bh h4{margin:0;font-size:17px;font-weight:800}.bh span{font-size:13px;color:var(--soft)}
+.rt{font-size:13px;color:var(--soft);margin:10px 0 6px}.rt:first-of-type{margin-top:0}
+.ks{font:800 18px "Gothic A1",sans-serif}
+.pills{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.pills li{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0;counter-reset:c}
+.path li{counter-increment:c;font-size:15px;font-weight:700;padding:6px 12px;border-radius:8px;background:var(--strong);color:var(--onstrong)}
+.path li::before{content:counter(c) ". ";font-weight:400;opacity:.7}
+.path .ar{counter-increment:none;background:none;color:var(--soft);padding:0;font-weight:400}.path .ar::before{content:none}
+.meta2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:820px){.bld{grid-template-columns:minmax(0,1fr)}}
 .dv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;margin-bottom:18px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}
 .prof{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
 .port{width:120px;height:120px;border-radius:16px;display:grid;place-items:center;font:800 56px "Gothic A1",sans-serif;background:var(--strong);color:var(--onstrong);position:relative}
@@ -198,7 +211,8 @@ table.tt{width:100%;border-collapse:collapse;font-size:15px}
 <script>
 {
 const SCHED=["01-08","01-22","02-04","02-19","03-04","03-18","04-01","04-15","04-29","05-13","05-28","06-10","06-24","07-15","07-29","08-12","08-26","09-10","09-23","10-07","10-21","11-04","11-18","12-09"];
-let liveSeq=0,allChamps=[];
+let liveSeq=0,allChamps=[],KO={},TREE={};
+const ko=n=>KO[String(n).toLowerCase()]||n;
 let sched=SCHED.map((d,i)=>({num:"26."+String(i+1).padStart(2,"0"),seq:2601+i,at:new Date("2026-"+d+"T11:00:00+09:00")}));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>typeof u==="string"&&u.startsWith("https://")?u:null;
@@ -261,6 +275,21 @@ const RN={top:"탑",jungle:"정글",mid:"미드",bot:"원딜",support:"서폿",a
 const isMode=r=>r==="aram"||r==="mayhem";
 const metaFor=r=>isMode(r)&&tiers.modes&&tiers.modes[r]?tiers.modes[r]:{patch:tiers.patch,elo:(tiers.elo||"")+" 솔로랭크",source:tiers.source,sourceUrl:tiers.sourceUrl,label:"소환사의 협곡 "+RN[r]};
 const TORD={"S+":0,"S":1,"A":2},TCLS={"S+":"sp","S":"s","A":"a"};
+function buildHTML(name){
+ if(isMode(role)||!tiers.builds)return "";const b=tiers.builds[name];
+ if(!b)return `<div class="bld"><div class="cbox" style="grid-column:1/-1"><div class="nod">이 챔피언은 아직 추천 템트리·룬 데이터가 없어요. 상위 티어 챔피언부터 채우고 있어요.</div></div></div>`;
+ const L=a=>`<ul class="pills">${(a||[]).map(v=>`<li>${esc(ko(v))}</li>`).join("")}</ul>`;
+ const tr=n=>TREE[String(n).toLowerCase()]||"";
+ const other=b.role!==role?` · ${RN[b.role]||""} 기준`:"";
+ return `<div class="bld"><div class="bh"><h4>추천 템트리 · 룬</h4><span>${esc(RN[b.role]||"")} 빌드${other?"":""} · ${esc(b.patch||"")} 패치 데이터 · ${esc(tiers.buildSource||"")}</span></div>
+  <div class="cbox"><div class="rt">핵심 룬${tr(b.keystone)?` · ${esc(tr(b.keystone))}`:""}</div><div class="ks">${esc(ko(b.keystone))}</div>${L(b.primary)}
+   <div class="rt">보조 룬${b.secondary&&tr(b.secondary[0])?` · ${esc(tr(b.secondary[0]))}`:""}</div>${L(b.secondary)}
+   <div class="meta2"><div class="stat"><span>소환사 주문</span><b style="font-size:16px">${(b.spells||[]).map(v=>esc(ko(v))).join(" + ")}</b></div><div class="stat"><span>스킬 마스터 순서</span><b style="font-size:16px">${esc(b.skills||"")}</b></div></div></div>
+  <div class="cbox"><div class="rt">시작 아이템</div>${L(b.start)}
+   <div class="rt">핵심 아이템 순서</div><ol class="path">${(b.core||[]).map((v,i)=>`${i?'<li class="ar" aria-hidden="true">→</li>':""}<li>${esc(ko(v))}</li>`).join("")}</ol>
+   <div class="rt">신발</div>${L([b.boots])}
+   <div class="rt">상황에 따라</div>${L(b.late)}</div></div>`;
+}
 function renderDetail(list){
  const D=document.getElementById("detail"),x=list.find(e=>e.name===sel);
  if(!x){D.hidden=true;return}D.hidden=false;
@@ -274,7 +303,7 @@ function renderDetail(list){
  D.innerHTML=`<div><div class="prof"><div class="port ${c}" aria-hidden="true">${esc(String(x.name).charAt(0))}<small>${esc(x.tier)} 티어</small></div>
    <div><h3>${esc(x.name)}${x.star?" ★":""}</h3><div class="sub">${esc(metaFor(role).label||RN[role])} · ${esc(metaFor(role).patch||"")} 패치</div></div></div>
    <div class="stats"><div class="stat"><span>승률</span><b>${pct(x.wr)}</b></div><div class="stat"><span>픽률</span><b>${pct(x.pick)}</b></div><div class="stat"><span>밴률</span><b>${pct(x.ban)}</b></div><div class="stat"><span>${RN[role]} 승률 순위</span><b>${rank} / ${list.length}</b></div></div></div>
-  <div class="ctr${isMode(role)?" one":""}">${right}</div>`;
+  <div class="ctr${isMode(role)?" one":""}">${right}</div>${buildHTML(x.name)}`;
 }
 function renderTiers(){
  const T=document.getElementById("tiers"),M=document.getElementById("tierMeta");
@@ -300,7 +329,7 @@ function renderTiers(){
   <td class="${num(x.ban)>=10||num(x.ban)===maxBan?"hot":"muted"}">${pct(x.ban)}</td></tr>`}).join("")}</tbody></table>`;
  const mm=metaFor(role),su=safeUrl(mm.sourceUrl);
  if(isMode(role)){document.getElementById("tierNote").innerHTML=`챔피언 줄을 누르면 위에 상세 정보가 떠요.${role==="mayhem"?" 증바람은 고르는 증강에 따라 승률이 크게 달라져요.":""} 출처: ${su?`<a href="${esc(su)}" style="color:var(--ink)">${esc(mm.source||"원문")}</a>`:esc(mm.source||"")}`;return}
- document.getElementById("tierNote").innerHTML=`챔피언 줄을 누르면 위에 상세 분석이 떠요. 제목 칸을 누르면 승률·픽률·밴률 순으로 정렬돼요. 진하게 표시된 밴률은 이 포지션에서 가장 많이 밴되는 챔피언입니다. 카운터는 ${esc(tiers.counterSource||"LoLalytics")} 기준, 맞대결 100판 이상만 반영했어요. 티어 출처: ${su?`<a href="${esc(su)}" style="color:var(--ink)">${esc(tiers.source||"원문")}</a>`:esc(tiers.source||"")}`;
+ document.getElementById("tierNote").innerHTML=`챔피언 줄을 누르면 위에 상세 분석이 떠요. 제목 칸을 누르면 승률·픽률·밴률 순으로 정렬돼요. 진하게 표시된 밴률은 이 포지션에서 가장 많이 밴되는 챔피언입니다. 카운터는 ${esc(tiers.counterSource||"LoLalytics")} 기준, 맞대결 100판 이상만 반영했어요. 템트리·룬은 ${esc(tiers.buildSource||"Mobalytics")}의 2026 시즌 데이터예요. 티어 출처: ${su?`<a href="${esc(su)}" style="color:var(--ink)">${esc(tiers.source||"원문")}</a>`:esc(tiers.source||"")}`;
 }
 {const pick=e=>{const b=e.target.closest("button[data-k]");if(b){sortKey=b.dataset.k;renderTiers();return}const r=e.target.closest("tr[data-n]");if(r){sel=r.dataset.n;renderTiers();document.getElementById("detail").scrollIntoView({block:"nearest",behavior:"smooth"})}};
 const TT=document.getElementById("tiers");TT.addEventListener("click",pick);TT.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("tr[data-n]"))pick(e)});}
@@ -321,7 +350,8 @@ render();setInterval(tick,30000);
 
 (async()=>{
  const load=f=>fetch("data/"+f+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
- const [man,auto,tr,sc]=await Promise.all([load("patches.json"),load("auto.json"),load("tiers.json"),load("schedule.json")]);
+ const [man,auto,tr,sc,nm]=await Promise.all([load("patches.json"),load("auto.json"),load("tiers.json"),load("schedule.json"),load("names.json")]);
+ if(nm&&nm.names){KO=nm.names;TREE=nm.tree||{}}
  if(sc&&Array.isArray(sc.patches)&&sc.patches.length){sched=sc.patches.map(p=>{const [y,n]=p.num.split(".").map(Number);return{num:p.num,seq:y*100+n,at:new Date(p.date+"T11:00:00+09:00")}}).filter(p=>!isNaN(p.at))}
  const cur=auto&&auto.current&&auto.current.seq||0;
  if(cur)sched=sched.filter(p=>Math.floor(p.seq/100)===Math.floor(cur/100)).length?sched.filter(p=>Math.floor(p.seq/100)===Math.floor(cur/100)):sched;
