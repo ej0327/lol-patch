@@ -143,7 +143,7 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .cn .in{display:flex;align-items:center;gap:10px}
 .cn b{font-weight:700}
 .tb{display:inline-block;min-width:2.4em;text-align:center;font:800 13px var(--display);border-radius:6px;padding:3px 6px;color:#fff}
-.tb.sp{background:var(--tsp);color:#1b1408}.tb.s{background:var(--ts)}.tb.a{background:var(--ta)}
+.tb.sp{background:var(--tsp);color:#1b1408}.tb.s{background:var(--ts)}.tb.a{background:var(--ta)}.tb.d{background:var(--panel2);color:var(--soft);border:1px solid var(--line)}
 .ro{color:var(--soft);display:inline-grid;place-items:center}
 .tt td.hot{color:var(--bad);font-weight:700}
 .tt td.muted{color:var(--soft)}
@@ -380,7 +380,8 @@ const RICON={
  aram:'<path d="M5 19 19 5M8 5h-3v3M19 16v3h-3" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
  mayhem:'<path d="M13 2 5 13h6l-1 9 8-11h-6z" fill="currentColor"/>'};
 const rsvg=(r,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${RICON[r]||""}</svg>`;
-const TORD={"S+":0,"S":1,"A":2},TCLS={"S+":"sp","S":"s","A":"a"};
+const TORD={"S+":0,"S":1,"A":2,"1":0,"2":1,"3":2,"4":3,"5":4},TCLS={"S+":"sp","S":"s","A":"a","1":"sp","2":"s","3":"a","4":"d","5":"d"};
+const TNAME=t=>/^\d$/.test(t)?`${t}티어`:`${t} 티어`;
 let tiers=null,role="all",sortKey="tier",sel=null,selRole=null,filt="all",gq="";
 const isMode=r=>r==="aram"||r==="mayhem";
 const metaFor=r=>isMode(r)&&tiers.modes&&tiers.modes[r]?tiers.modes[r]:{patch:tiers.patch,elo:(tiers.elo||"")+" 솔로랭크",source:tiers.source,sourceUrl:tiers.sourceUrl,label:"소환사의 협곡 "+RN[r]};
@@ -412,8 +413,8 @@ function renderDetail(){
  if(!x){
   const where=LANES.concat(["aram","mayhem"]).filter(k=>tiers&&((tiers.roles&&tiers.roles[k])||[]).some(e=>e.name===sel));
   D.innerHTML=`<div><div class="prof"><div class="port">${icon(sel)}</div>
-   <div><h3>${esc(sel)}</h3>${ttl}<div class="sub">${where.length?"":"이번 패치 S+~A 티어 밖이에요"}</div></div></div></div>
-   <div class="cbox"><h4>티어 정보</h4><div class="nod">${where.length?`${where.map(k=>RN[k]).join(", ")} 티어표에 있어요.`:"S+~A 티어에 들지 못한 챔피언이라 승률·카운터 데이터가 없어요. 이번 패치에서는 B 티어 이하예요."}</div></div>${tiers&&tiers.builds&&tiers.builds[sel]?buildHTML(sel,tiers.builds[sel].role):""}`;
+   <div><h3>${esc(sel)}</h3>${ttl}<div class="sub">${where.length?"":"이번 패치 티어표에 없어요"}</div></div></div></div>
+   <div class="cbox"><h4>티어 정보</h4><div class="nod">${where.length?`${where.map(k=>RN[k]).join(", ")} 티어표에 있어요.`:"표본이 적어서 이번 패치 티어표에 들지 않은 챔피언이라 승률·카운터 데이터가 없어요."}</div></div>${tiers&&tiers.builds&&tiers.builds[sel]?buildHTML(sel,tiers.builds[sel].role):""}`;
   return}
  const c=TCLS[x.tier];
  const byWr=[...list].sort((a,b)=>(num(b.wr)||0)-(num(a.wr)||0)),rank=byWr.findIndex(e=>e.name===x.name)+1;
@@ -421,12 +422,13 @@ function renderDetail(){
  const ct=x.counters||{};
  const right=isMode(r)?`<div class="cbox"><h4>${r==="mayhem"?"추천 증강":"칼바람 팁"}</h4>${r==="mayhem"?(x.aug?`<p>이 챔피언과 함께 많이 고르는 S+ 증강</p><ul class="pills"><li>${esc(x.aug)}</li></ul>`:'<div class="nod">증강은 게임마다 다르게 제시돼요. 이 챔피언은 아직 추천 증강 데이터가 없어요.</div>'):`<div class="nod">칼바람은 포지션 구분이 없어서 카운터 대신 전체 승률·픽률 순위로 보여드려요. 승률 순위가 높을수록 랜덤으로 받았을 때 이기기 쉬운 챔피언이에요.</div>`}</div>`
   :`<div class="cbox"><h4>상대하기 어려운 챔피언</h4><p>${esc(x.name)}의 승률이 가장 낮은 상대</p>${cl(ct.weak,false)}</div>
-   <div class="cbox"><h4>상대하기 쉬운 챔피언</h4><p>${esc(x.name)}의 승률이 가장 높은 상대</p>${cl(ct.strong,true)}</div>`;
+   ${ct.strong&&ct.strong.length?`<div class="cbox"><h4>상대하기 쉬운 챔피언</h4><p>${esc(x.name)}의 승률이 가장 높은 상대</p>${cl(ct.strong,true)}</div>`:""}`;
+ const one=isMode(r)||!(ct.strong&&ct.strong.length);
  const m=metaFor(r);
- D.innerHTML=`<div><div class="prof"><div class="port">${icon(x.name)}<small class="tb ${c}">${esc(x.tier)} 티어</small></div>
+ D.innerHTML=`<div><div class="prof"><div class="port">${icon(x.name)}<small class="tb ${c}">${esc(TNAME(x.tier))}</small></div>
    <div><h3>${esc(x.name)}${x.star?" ★":""}</h3>${ttl}<div class="sub">${esc(m.label||RN[r])} · ${esc(m.patch||"")} 패치</div></div></div>
    <div class="stats"><div class="stat"><span>승률</span><b>${pct(x.wr)}</b></div><div class="stat"><span>픽률</span><b>${pct(x.pick)}</b></div><div class="stat"><span>밴률</span><b>${pct(x.ban)}</b></div><div class="stat"><span>${RN[r]} 승률 순위</span><b>${rank} / ${list.length}</b></div></div></div>
-  <div class="ctr${isMode(r)?" one":""}">${right}</div>${buildHTML(x.name,r)}`;
+  <div class="ctr${one?" one":""}">${right}</div>${buildHTML(x.name,r)}`;
 }
 function renderTabs(){document.getElementById("tabs").innerHTML=ROLES.map(([k,n])=>`${k==="aram"?'<span class="sep" aria-hidden="true"></span>':""}<button type="button" data-r="${k}" aria-pressed="${k===role}">${n}</button>`).join("")}
 function renderTiers(){
@@ -454,7 +456,7 @@ function renderTiers(){
  const mm=metaFor(role==="all"?"top":role),su=safeUrl(mm.sourceUrl);
  const src=su?`<a href="${esc(su)}" target="_blank" rel="noopener">${esc(mm.source||"원문")}</a>`:esc(mm.source||"");
  if(isMode(role)){document.getElementById("tierNote").innerHTML=`챔피언 줄을 누르면 위에 상세 정보가 떠요.${role==="mayhem"?" 증바람은 고르는 증강에 따라 승률이 크게 달라져요.":""} 출처: ${src}`;return}
- document.getElementById("tierNote").innerHTML=`줄을 누르면 위에 상세 분석이 떠요. 제목 칸(티어·승률·픽률·밴률)을 누르면 정렬돼요. 빨간 밴률은 가장 많이 밴되는 챔피언이에요. 약한 상대·카운터는 ${esc(tiers.counterSource||"LoLalytics")} 기준(맞대결 100판 이상, 일부 챔피언만). 템트리·룬은 ${esc(tiers.buildSource||"Mobalytics")} 2026 시즌 데이터. 티어 출처: ${src}`;
+ document.getElementById("tierNote").innerHTML=`줄을 누르면 위에 상세 분석이 떠요. 제목 칸(티어·승률·픽률·밴률)을 누르면 정렬돼요. 빨간 밴률은 가장 많이 밴되는 챔피언이에요. ${tiers.tierScale==="opgg"?"티어·승률·픽률·밴률·약한 상대는 매주 목요일 OP.GG 기준으로 자동 갱신돼요(1티어가 가장 좋음).":`약한 상대·카운터는 ${esc(tiers.counterSource||"LoLalytics")} 기준.`} 템트리·룬은 ${esc(tiers.buildSource||"Mobalytics")} 데이터. 출처: ${src}`;
 }
 
 /* ---------- left champion grid ---------- */
@@ -467,7 +469,7 @@ function renderGrid(){
  if(filt!=="all"&&tiers){const L=((tiers.roles&&tiers.roles[filt])||[]);const set=new Map(L.map(x=>[x.name,x]));src=src.filter(c=>set.has(c.name)).map(c=>({...c,t:set.get(c.name).tier})).sort((a,b)=>TORD[a.t]-TORD[b.t])}
  if(v)src=src.filter(c=>norm(c.name).includes(v)||String(c.id).toLowerCase().includes(v));
  G.innerHTML=src.length?src.map(c=>`<button type="button" data-n="${esc(c.name)}" aria-current="${c.name===sel}" title="${esc(c.name)}">${icon(c.name).replace('</span>',c.t?`<span class="tb ${TCLS[c.t]}">${esc(c.t)}</span></span>`:'</span>')}<span class="n">${esc(c.name)}</span></button>`).join(""):`<div class="gn">${allChamps.length?"찾는 챔피언이 없어요. 이름을 다시 확인해 주세요.":"챔피언 목록을 불러오는 중…"}</div>`;
- document.getElementById("cnt").textContent=allChamps.length?`${filt==="all"?"전체":RN[filt]+" S+~A 티어"} ${src.length}명`:"";
+ document.getElementById("cnt").textContent=allChamps.length?`${filt==="all"?"전체":RN[filt]+" 티어표"} ${src.length}명`:"";
 }
 function choose(name,r){
  sel=name;
