@@ -32,6 +32,21 @@ const champions = Object.values(champJson.data)
   .map(c => ({ id: c.id, name: c.name, tags: c.tags }))
   .sort((a, b) => a.name.localeCompare(b.name, "ko"));
 
+// 2-1) 아이템·룬·소환사 주문 영어→한국어 이름표 (빌드 표시용)
+try {
+  const G = (l, f) => get(`https://ddragon.leagueoflegends.com/cdn/${version}/data/${l}/${f}`);
+  const [ie, ik, re, rk, se, sk] = await Promise.all([G("en_US", "item.json"), G("ko_KR", "item.json"), G("en_US", "runesReforged.json"), G("ko_KR", "runesReforged.json"), G("en_US", "summoner.json"), G("ko_KR", "summoner.json")]);
+  const names = {}, tree = {};
+  for (const id in ie.data) if (ik.data[id]) names[ie.data[id].name.toLowerCase()] = ik.data[id].name;
+  re.forEach((t, i) => {
+    names[t.name.toLowerCase()] = rk[i].name;
+    t.slots.forEach((s, j) => s.runes.forEach((r, k) => { names[r.name.toLowerCase()] = rk[i].slots[j].runes[k].name; tree[r.name.toLowerCase()] = rk[i].name; }));
+  });
+  for (const id in se.data) names[se.data[id].name.toLowerCase()] = sk.data[id].name;
+  await writeJSON("names.json", { version, names, tree });
+  console.log(`이름표 ${Object.keys(names).length}개 저장`);
+} catch (e) { console.log("이름표 만들기 실패:", e.message); }
+
 // 3) 패치 일정 갱신 (실패하면 기존 일정 유지)
 const schedule = await readJSON("schedule.json", { patches: [] });
 try {
