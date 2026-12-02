@@ -287,6 +287,144 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
  .row{grid-template-columns:4.5em minmax(0,1fr)}.row .t,.row a{grid-column:1/-1}.row .d{justify-self:end}
  .tabs button{font-size:14px;padding:8px 9px}
 }
+.view[hidden]{display:none!important}
+.vw h1.pt{font-size:clamp(26px,4vw,36px);margin:28px 0 6px}
+.vw .lead{color:var(--soft);margin:0 0 18px}
+.vw .note{color:var(--dim);font-size:13px;margin-top:16px}
+.vw{padding-bottom:20px}
+.topnav a[aria-current=page]{background:#ffffff33}
+#v-wiki .tabs2{display:flex;gap:4px;flex-wrap:wrap;margin:20px 0 16px}
+#v-wiki .tabs2 a{padding:10px 18px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--soft);font-weight:700;text-decoration:none}
+#v-wiki .tabs2 a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff}
+#v-wiki .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+#v-wiki .tools input[type=search]{flex:1 1 240px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px;color:var(--ink)}
+#v-wiki .chip{min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--soft);cursor:pointer;font-weight:700;font-size:14px}
+#v-wiki .chip[aria-pressed=true]{background:var(--accentSoft);border-color:var(--accent);color:#fff}
+#v-wiki .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#v-wiki .tile{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink)}
+#v-wiki .tile:hover,#v-wiki .tile[aria-current=true]{border-color:var(--accent)}
+#v-wiki .tile b{display:block;font-size:14px;line-height:1.3}
+#v-wiki .tile small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+#v-wiki .mono{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font:800 17px var(--display);background:var(--panel2);border:1px solid var(--line)}
+#v-wiki .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+#v-wiki .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+#v-wiki .sticky{position:sticky;top:80px}
+#v-wiki .ch-h{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+#v-wiki .ch-h .mono{width:64px;height:64px;font-size:28px;border-radius:12px;background:var(--accent);color:#fff;border:0}
+#v-wiki .ch-h h2{font-size:28px}
+#v-wiki .ch-h p{margin:2px 0 0;color:var(--soft)}
+#v-wiki .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#v-wiki .tags span{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--soft)}
+#v-wiki .lv{display:flex;align-items:center;gap:12px;margin:8px 0 10px}
+#v-wiki .lv input{flex:1;accent-color:var(--accent)}
+#v-wiki .lv b{min-width:5em;font-variant-numeric:tabular-nums}
+#v-wiki .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#v-wiki .st div{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;background:var(--panel2);border-radius:8px;font-size:14px}
+#v-wiki .st span{color:var(--soft)}
+#v-wiki .st b{font-variant-numeric:tabular-nums}
+#v-wiki .sk{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+#v-wiki .sk .k{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font:800 16px var(--display);background:var(--panel2);border:1px solid var(--line)}
+#v-wiki .sk h3{font-size:16px}
+#v-wiki .sk .m{font-size:13px;color:var(--soft);margin:2px 0 6px}
+#v-wiki .sk p,#v-wiki .desc{margin:0;white-space:pre-line;font-size:14px;color:#c9cfdc}
+#v-wiki .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+#v-wiki .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink)}
+#v-wiki .it:hover,#v-wiki .it[aria-current=true]{border-color:var(--accent)}
+#v-wiki .it b{font-size:14px}
+#v-wiki .it .g{color:var(--tsp);font-weight:700;font-size:14px;white-space:nowrap}
+#v-wiki .it small{grid-column:1/-1;color:var(--dim);font-size:12px}
+#v-wiki .path{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
+#v-wiki .path button{all:unset;cursor:pointer;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--panel2);border:1px solid var(--line)}
+#v-wiki .path button:hover{border-color:var(--accent)}
+#v-wiki .lbl{font-size:13px;color:var(--soft);margin:14px 0 4px}
+#v-wiki .trees{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#v-wiki .tree h3{font-size:18px;margin-bottom:10px}
+#v-wiki .slot{border-top:1px solid var(--line);padding:10px 0}
+#v-wiki .slot:first-of-type .rn b{color:var(--tsp)}
+#v-wiki .rn{margin-bottom:8px}
+#v-wiki .rn b{display:block;font-size:14px}
+#v-wiki .rn p{margin:2px 0 0;font-size:13px;color:var(--soft);white-space:pre-line}
+#v-wiki .sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+#v-wiki .sp .card h3{font-size:17px}
+#v-wiki .sp .m{color:var(--soft);font-size:13px;margin:2px 0 8px}
+#v-wiki .empty{color:var(--soft);padding:24px 0}
+@media(max-width:1000px){#v-wiki .trees{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#v-wiki .split{grid-template-columns:minmax(0,1fr)}
+#v-wiki .sticky{position:static}
+#v-wiki .trees{grid-template-columns:minmax(0,1fr)}
+#v-wiki .st{grid-template-columns:minmax(0,1fr)}}
+#v-multi .box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+#v-multi .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+#v-multi .card h2{font-size:18px;margin-bottom:10px}
+#v-multi textarea{width:100%;min-height:220px;resize:vertical;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:12px 14px;font-size:15px;line-height:1.6}
+#v-multi .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#v-multi select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:0 12px;font-weight:700}
+#v-multi .btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+#v-multi .btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+#v-multi .btn:disabled{opacity:.5;cursor:default}
+#v-multi .pl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#v-multi .pl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--panel2)}
+#v-multi .pl .n{color:var(--dim);font-weight:700;text-align:center}
+#v-multi .pl b{overflow-wrap:anywhere}
+#v-multi .pl b span{color:var(--soft);font-weight:400}
+#v-multi .pl .ln{display:flex;gap:6px}
+#v-multi .pl a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+#v-multi .pl a:hover{border-color:var(--accent)}
+#v-multi .msg{font-size:14px;color:var(--good);margin-top:10px;min-height:1.6em}
+#v-multi .help{color:var(--soft);font-size:14px;margin:0}
+#v-multi .help code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:13px}
+@media(max-width:760px){#v-multi .box{grid-template-columns:minmax(0,1fr)}
+#v-multi .pl li{grid-template-columns:minmax(0,1fr)}
+#v-multi .pl .n{display:none}}
+#v-records .tabs2{display:flex;gap:4px;margin:20px 0 16px}
+#v-records .tabs2 a{padding:10px 18px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--soft);font-weight:700;text-decoration:none}
+#v-records .tabs2 a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff}
+#v-records .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+#v-records form.sf{display:flex;gap:8px;flex-wrap:wrap}
+#v-records form.sf select,#v-records form.sf input{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:0 12px}
+#v-records form.sf input{flex:1 1 260px;font-size:16px}
+#v-records .btn{min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+#v-records .err{color:var(--bad);margin:10px 0 0;font-size:14px}
+#v-records .prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+#v-records .who h2{font-size:26px;overflow-wrap:anywhere}
+#v-records .who h2 span{color:var(--soft);font-weight:400;font-size:18px}
+#v-records .who p{margin:4px 0 0;color:var(--soft)}
+#v-records .lg h3{font-size:14px;color:var(--soft);font-family:var(--text);font-weight:700}
+#v-records .lg .t{font:800 22px var(--display);margin:6px 0 2px}
+#v-records .lg .s{color:var(--soft);font-size:14px}
+#v-records .bar2{height:6px;border-radius:3px;background:var(--bad);overflow:hidden;margin-top:8px}
+#v-records .bar2 i{display:block;height:100%;background:var(--accent)}
+#v-records .ml{display:grid;gap:8px;margin-top:16px}
+#v-records .m{display:grid;grid-template-columns:92px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--panel);border-left:6px solid var(--bad)}
+#v-records .m.w{border-left-color:var(--accent);background:#1b2540}
+#v-records .m.r{border-left-color:var(--dim)}
+#v-records .m .q b{display:block;font-size:14px}
+#v-records .m .q span{display:block;font-size:12px;color:var(--soft)}
+#v-records .m .res{font-weight:800;font-size:14px}
+#v-records .m.w .res{color:var(--accent)}
+#v-records .m .res{color:var(--bad)}
+#v-records .m.r .res{color:var(--soft)}
+#v-records .m .c{display:flex;gap:10px;align-items:center}
+#v-records .mono{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:800 18px var(--display);background:var(--panel2);border:1px solid var(--line)}
+#v-records .m .c b{display:block}
+#v-records .m .c span{font-size:13px;color:var(--soft)}
+#v-records .kda b{font:800 18px var(--display)}
+#v-records .kda b i{font-style:normal;color:var(--bad)}
+#v-records .kda span{display:block;font-size:13px;color:var(--soft)}
+#v-records .its{display:flex;flex-wrap:wrap;gap:4px}
+#v-records .its span{font-size:12px;padding:2px 7px;border-radius:6px;background:var(--panel2);color:#c9cfdc}
+#v-records table{width:100%;border-collapse:collapse;font-size:14px}
+#v-records th{color:var(--soft);font-size:13px;text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+#v-records td{padding:10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#v-records td.n{color:var(--soft);width:3em}
+#v-records td b{overflow-wrap:anywhere}
+#v-records .scroll{overflow-x:auto}
+#v-records .setup ol{margin:10px 0 0;padding-left:1.3em}
+#v-records .setup li{margin:6px 0}
+#v-records .state{color:var(--soft);padding:20px 0}
+@media(max-width:900px){#v-records .prof{grid-template-columns:minmax(0,1fr)}
+#v-records .m{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#v-records .m .its{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -301,11 +439,12 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
    <input id="psName" type="text" placeholder="플레이어 이름 + #KR1" autocomplete="off" spellcheck="false">
    <button type="submit" title="OP.GG에서 전적 보기">검색</button>
   </form>
-  <nav class="topnav" aria-label="바로가기"><a href="#latest">현재 패치</a><a href="#tier">티어리스트</a><a href="wiki.html">백과</a><a href="multi.html">멀티서치</a><a href="records.html">전적·랭킹</a></nav>
+  <nav class="topnav" aria-label="메뉴"><a href="#/" data-nv="home">홈·티어</a><a href="#/wiki" data-nv="wiki">백과</a><a href="#/multi" data-nv="multi">멀티서치</a><a href="#/records" data-nv="records">전적·랭킹</a></nav>
   <p class="pserr" id="psErr" hidden></p>
  </div>
 </header>
 
+<div class="view" id="v-home">
 <section class="hero gut">
  <div class="wrap">
   <div class="top">
@@ -372,6 +511,42 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
  </div>
 </section>
 
+</div>
+<div class="view vw" id="v-wiki" hidden><main class="gut"><div class="wrap">
+ <nav class="tabs2" aria-label="백과 메뉴">
+  <a href="#/wiki/champions" data-v="champions">챔피언</a><a href="#/wiki/items" data-v="items">아이템</a><a href="#/wiki/runes" data-v="runes">룬</a><a href="#/wiki/spells" data-v="spells">소환사 주문</a>
+ </nav>
+ <div id="wikiView"><p class="empty">불러오는 중…</p></div>
+ <p class="note" id="wikiVer"></p>
+</div></main></div>
+<div class="view vw" id="v-multi" hidden><main class="gut"><div class="wrap">
+ <h1 class="pt">멀티서치</h1>
+ <p class="lead">게임 로비 채팅을 그대로 붙여넣으면 같은 팀 플레이어를 뽑아서 전적 사이트로 바로 연결해 드려요.</p>
+ <div class="box">
+  <section class="card">
+   <h2>로비 채팅 붙여넣기</h2>
+   <label class="vh" for="txt">로비 채팅 또는 플레이어 이름</label>
+   <textarea id="txt" spellcheck="false" placeholder="예)
+소환사이름 #KR1님이 로비에 참가하셨습니다.
+다른소환사 #KR1님이 로비에 참가하셨습니다.
+
+또는 이름#태그를 쉼표나 줄바꿈으로 나눠서 입력"></textarea>
+   <div class="row2"><label class="vh" for="reg">지역</label><select id="reg"></select><button class="btn ghost" id="clr" type="button">지우기</button></div>
+   <p class="help" style="margin-top:12px">로비에서 채팅 창 내용을 전체 선택(<code>Ctrl+A</code>)·복사(<code>Ctrl+C</code>)해서 붙여넣으면 돼요. 태그를 안 적으면 지역 기본 태그(KR1 등)를 붙여요.</p>
+  </section>
+  <section class="card">
+   <h2 id="mCnt">찾은 플레이어</h2>
+   <ul class="pl" id="pl"></ul>
+   <div class="row2"><button class="btn" id="ms" type="button">OP.GG 멀티서치로 한 번에 보기</button></div>
+   <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+ </div>
+ <p class="note">전적 정보는 OP.GG·U.GG에서 보여줘요. 우리 사이트 안에서 바로 보는 전적은 '전적·랭킹' 메뉴에서 준비 중이에요.</p>
+</div></main></div>
+<div class="view vw" id="v-records" hidden><main class="gut"><div class="wrap">
+ <nav class="tabs2" aria-label="전적 메뉴"><a href="#/records/search" data-v="search">전적 검색</a><a href="#/records/rank" data-v="rank">챌린저 랭킹</a></nav>
+ <div id="recView"><p class="state">불러오는 중…</p></div>
+</div></main></div>
 <footer class="foot gut"><div class="wrap"><p id="checked" style="margin:0 0 6px"></p>비공식 팬 페이지이며 Riot Games와 관련이 없습니다. 챔피언 이미지는 Riot Games의 Data Dragon에서 불러오며 저작권은 Riot Games에 있습니다. 플레이어 검색은 OP.GG 전적 페이지로 연결돼요. 패치 내용은 공식 패치 노트를 요약한 것이며, 일정은 사정에 따라 바뀔 수 있어요.</div></footer>
 
 <script>
@@ -678,5 +853,221 @@ render();setInterval(tick,30000);
 }
 </script>
 
+
+<script>
+window.VIEWS={};
+{
+const names=["home","wiki","multi","records"];let cur=null;
+function show(){const h=location.hash;let v="home";
+ if(h.startsWith("#/")){const n=h.split("/")[1]||"";v=names.includes(n)?n:"home"}
+ for(const n of names){const el=document.getElementById("v-"+n);if(el)el.hidden=n!==v}
+ document.querySelectorAll(".topnav a[data-nv]").forEach(a=>a.setAttribute("aria-current",a.dataset.nv===v?"page":"false"));
+ const titles={home:"롤 패치 알리미",wiki:"롤 백과 · 롤 패치 알리미",multi:"멀티서치 · 롤 패치 알리미",records:"전적·랭킹 · 롤 패치 알리미"};document.title=titles[v];
+ if(v!=="home"&&window.VIEWS[v])window.VIEWS[v]();
+ if(v!==cur){if(h&&!h.startsWith("#/")){const t=document.getElementById(h.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}else scrollTo(0,0)}
+ cur=v}
+addEventListener("hashchange",show);
+window.addEventListener("DOMContentLoaded",show);
+}
+</script>
+
+<script>
+
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V=document.getElementById("wikiView");
+const cache={};
+const load=f=>cache[f]??=fetch("data/dd/"+f+"?v="+Math.floor(Date.now()/36e5)).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
+const TAG={Fighter:"전사",Mage:"마법사",Assassin:"암살자",Marksman:"원거리",Tank:"탱커",Support:"서포터"};
+const ITAG=[["all","전체"],["Boots","신발"],["Damage","공격력"],["CriticalStrike","치명타"],["AttackSpeed","공격 속도"],["SpellDamage","주문력"],["Health","체력"],["Armor","방어력"],["SpellBlock","마법 저항력"],["AbilityHaste","스킬 가속"],["ManaRegen","마나"],["LifeSteal","생명력 흡수"],["Consumable","소모품"]];
+const empty=t=>`<p class="empty">${t}</p>`;
+const notReady=empty("백과 데이터를 준비 중이에요. 사이트 자동 갱신이 한 번 돌고 나면 보여요.");
+let state={champ:null,ctag:"all",q:"",lv:1,item:null,itag:"all"};
+
+function grow(base,per,l){return base+per*(l-1)*(0.7025+0.0175*(l-1))}
+function statRows(c,l){const s=c.stats,f=(v,d=0)=>(+v).toFixed(d);
+ const as=s.attackspeed*(1+s.attackspeedperlevel/100*(l-1)*(0.7025+0.0175*(l-1)));
+ return [["체력",f(grow(s.hp,s.hpperlevel,l))],[s.mp?(c.partype||"자원"):"자원",s.mp?f(grow(s.mp,s.mpperlevel,l)):"없음"],["공격력",f(grow(s.attackdamage,s.attackdamageperlevel,l),1)],["공격 속도",as.toFixed(3)],["방어력",f(grow(s.armor,s.armorperlevel,l),1)],["마법 저항력",f(grow(s.spellblock,s.spellblockperlevel,l),1)],["사거리",s.attackrange],["이동 속도",s.movespeed]]}
+
+async function champions(){
+ const d=await load("champions.json");if(!d)return V.innerHTML=notReady;
+ setVer(d.version);
+ const list=d.champions.filter(c=>(state.ctag==="all"||c.tags.includes(state.ctag))&&(!state.q||c.name.replace(/\s/g,"").includes(state.q.replace(/\s/g,""))));
+ const c=d.champions.find(x=>x.id===state.champ)||list[0]||d.champions[0];state.champ=c.id;
+ V.innerHTML=`<div class="split"><div>
+  <div class="tools"><label class="vh" for="cq">챔피언 검색</label><input type="search" id="cq" placeholder="챔피언 이름 검색" value="${esc(state.q)}">
+   ${[["all","전체"],...Object.entries(TAG)].map(([k,n])=>`<button class="chip" data-ct="${k}" aria-pressed="${state.ctag===k}">${n}</button>`).join("")}</div>
+  <div class="grid">${list.map(x=>`<button class="tile" data-c="${esc(x.id)}" aria-current="${x.id===c.id}"><span class="mono" aria-hidden="true">${esc(x.name.charAt(0))}</span><span><b>${esc(x.name)}</b><small>${esc(x.tags.map(t=>TAG[t]||t).join("·"))}</small></span></button>`).join("")||empty("검색 결과가 없어요.")}</div>
+ </div>
+ <div class="card sticky" id="cd">${champCard(c)}</div></div>`;
+ const q=document.getElementById("cq");q.addEventListener("input",()=>{state.q=q.value;rerenderGrid(d)});
+}
+function rerenderGrid(d){const p=q=>q;const pos=document.getElementById("cq").selectionStart;champions().then(()=>{const q=document.getElementById("cq");q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}})}
+function champCard(c){const l=state.lv;
+ return `<div class="ch-h"><span class="mono" aria-hidden="true">${esc(c.name.charAt(0))}</span><div><h2>${esc(c.name)}</h2><p>${esc(c.title)}</p><div class="tags">${c.tags.map(t=>`<span>${esc(TAG[t]||t)}</span>`).join("")}<span>${esc(c.stats.mp?c.partype:"자원 없음")}</span></div></div></div>
+ <div class="lv"><label for="lvr">레벨</label><input id="lvr" type="range" min="1" max="18" value="${l}"><b id="lvb">${l}레벨</b></div>
+ <div class="st" id="sts">${statRows(c,l).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
+ <div class="sk"><span class="k">P</span><div><h3>${esc(c.passive.name)}</h3><div class="m">기본 지속 효과</div><p>${esc(c.passive.desc)}</p></div></div>
+ ${c.spells.map(s=>`<div class="sk"><span class="k">${s.key}</span><div><h3>${esc(s.name)}</h3><div class="m">재사용 대기시간 ${esc(s.cooldown)}초 · 소모 ${esc(s.cost)} · 사거리 ${esc(s.range)}</div><p>${esc(s.desc)}</p></div></div>`).join("")}`}
+
+async function items(){
+ const d=await load("items.json");if(!d)return V.innerHTML=notReady;setVer(d.version);
+ const by=Object.fromEntries(d.items.map(i=>[i.id,i]));
+ const list=d.items.filter(i=>(state.itag==="all"||i.tags.includes(state.itag))&&(!state.q||i.name.replace(/\s/g,"").includes(state.q.replace(/\s/g,"")))).sort((a,b)=>b.depth-a.depth||b.gold-a.gold);
+ const it=by[state.item]||list[0];if(it)state.item=it.id;
+ const link=ids=>ids.filter(i=>by[i]).map(i=>`<li><button data-i="${esc(i)}">${esc(by[i].name)} · ${by[i].gold}</button></li>`).join("");
+ V.innerHTML=`<div class="split"><div>
+  <div class="tools"><label class="vh" for="iq">아이템 검색</label><input type="search" id="iq" placeholder="아이템 이름 검색" value="${esc(state.q)}"></div>
+  <div class="tools">${ITAG.map(([k,n])=>`<button class="chip" data-it="${k}" aria-pressed="${state.itag===k}">${n}</button>`).join("")}</div>
+  <div class="items">${list.map(i=>`<button class="it" data-i="${esc(i.id)}" aria-current="${it&&i.id===it.id}"><b>${esc(i.name)}</b><span class="g">${i.gold}</span><small>${esc(i.plain||" ")}</small></button>`).join("")||empty("검색 결과가 없어요.")}</div>
+ </div>
+ <div class="card sticky">${it?`<div class="ch-h"><span class="mono" aria-hidden="true">${esc(it.name.charAt(0))}</span><div><h2 style="font-size:22px">${esc(it.name)}</h2><p>가격 <b style="color:var(--tsp)">${it.gold}</b> 골드 · 판매 ${it.sell}</p></div></div>
+  <p class="desc">${esc(it.desc)}</p>
+  ${it.from.length?`<div class="lbl">하위 재료</div><ul class="path">${link(it.from)}</ul>`:""}
+  ${it.into.length?`<div class="lbl">이걸로 만드는 아이템</div><ul class="path">${link(it.into)}</ul>`:""}`:empty("아이템을 골라 주세요.")}</div></div>`;
+ const q=document.getElementById("iq");q.addEventListener("input",()=>{const p=q.selectionStart;state.q=q.value;items().then(()=>{const n=document.getElementById("iq");n.focus();try{n.setSelectionRange(p,p)}catch(e){}})});
+}
+
+async function runes(){
+ const d=await load("runes.json");if(!d)return V.innerHTML=notReady;setVer(d.version);
+ V.innerHTML=`<div class="trees">${d.trees.map(t=>`<section class="card tree"><h3>${esc(t.name)}</h3>${t.slots.map((s,i)=>`<div class="slot"><div class="lbl" style="margin-top:0">${i?`${i}번째 줄`:"핵심 룬"}</div>${s.map(r=>`<div class="rn"><b>${esc(r.name)}</b><p>${esc(r.desc)}</p></div>`).join("")}</div>`).join("")}</section>`).join("")}</div>`;
+}
+async function spells(){
+ const d=await load("spells.json");if(!d)return V.innerHTML=notReady;setVer(d.version);
+ const M={CLASSIC:"협곡",ARAM:"칼바람",URF:"우르프",CHERRY:"아레나"};
+ V.innerHTML=`<div class="sp">${d.spells.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><div class="m">재사용 대기시간 ${esc(s.cooldown)}초 · ${s.modes.map(m=>M[m]).filter(Boolean).join("·")}</div><p class="desc">${esc(s.desc)}</p></div>`).join("")}</div>`;
+}
+function setVer(v){document.getElementById("wikiVer").textContent=`게임 버전 ${v} 기준 · 라이엇 공식 데이터`}
+
+function route(){const v=(location.hash.split("/")[2]||"champions");const view=["champions","items","runes","spells"].includes(v)?v:"champions";
+ document.querySelectorAll("#v-wiki .tabs2 a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===view?"page":"false"));
+ state.q="";({champions,items,runes,spells})[view]()}
+V.addEventListener("click",e=>{
+ const sc=()=>{if(innerWidth<760)requestAnimationFrame(()=>document.querySelector("#v-wiki .sticky")?.scrollIntoView({behavior:"smooth",block:"start"}))};
+ const t=e.target.closest("[data-c]");if(t){state.champ=t.dataset.c;champions().then(sc);return}
+ const ct=e.target.closest("[data-ct]");if(ct){state.ctag=ct.dataset.ct;champions();return}
+ const i=e.target.closest("[data-i]");if(i){state.item=i.dataset.i;items().then(sc);return}
+ const it=e.target.closest("[data-it]");if(it){state.itag=it.dataset.it;items();return}});
+V.addEventListener("input",async e=>{if(e.target.id!=="lvr")return;state.lv=+e.target.value;const d=await load("champions.json");const c=d.champions.find(x=>x.id===state.champ);
+ document.getElementById("lvb").textContent=state.lv+"레벨";document.getElementById("sts").innerHTML=statRows(c,state.lv).map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")});
+window.VIEWS.wiki=route;
+}
+
+</script>
+<script>
+
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// [사이트 표시, OP.GG 지역, U.GG 지역, 기본 태그]
+const REG=[["KR","kr","kr","KR1"],["JP","jp","jp1","JP1"],["NA","na","na1","NA1"],["EUW","euw","euw1","EUW"],["EUNE","eune","eun1","EUNE"],["OCE","oce","oc1","OC1"],["BR","br","br1","BR1"],["TR","tr","tr1","TR1"],["VN","vn","vn2","VN2"],["TW","tw","tw2","TW2"],["SG","sg","sg2","SG2"]];
+const T=document.getElementById("txt"),R=document.getElementById("reg"),P=document.getElementById("pl"),M=document.getElementById("msg");
+R.innerHTML=REG.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
+try{const s=localStorage.getItem("lolpatch.multireg");if(s&&REG[s])R.value=s}catch(e){}
+let players=[];
+function parse(text){
+ const out=[],seen=new Set(),reg=REG[R.value];
+ const lines=text.split(/\n|,|，/).map(s=>s.trim()).filter(Boolean);
+ for(let l of lines){
+  l=l.replace(/\s*님이\s*(로비에\s*)?(참가|입장|들어왔|나갔).*$/,"").replace(/\s+(joined|left) the lobby.*$/i,"").trim();
+  if(!l||/^(로비|lobby)/i.test(l))continue;
+  const m=l.match(/^(.+?)\s*#\s*([^\s#]{2,5})$/);
+  let name=(m?m[1]:l).trim(),tag=(m?m[2]:reg[3]).trim();
+  if(name.length<2||name.length>16)continue;
+  const k=(name+"#"+tag).toLowerCase().replace(/\s/g,"");if(seen.has(k))continue;seen.add(k);
+  out.push({name,tag});if(out.length>=10)break}
+ return out}
+function draw(){
+ players=parse(T.value);const reg=REG[R.value];
+ document.getElementById("mCnt").textContent=`찾은 플레이어 ${players.length}명`;
+ P.innerHTML=players.length?players.map((p,i)=>{const op=`https://op.gg/lol/summoners/${reg[1]}/${encodeURIComponent(p.name)}-${encodeURIComponent(p.tag)}`;
+  const ug=`https://u.gg/lol/profile/${reg[2]}/${encodeURIComponent(p.name)}-${encodeURIComponent(p.tag.toLowerCase())}/overview`;
+  return `<li><span class="n">${i+1}</span><b>${esc(p.name)} <span>#${esc(p.tag)}</span></b><span class="ln"><a href="${op}" target="_blank" rel="noopener">OP.GG</a><a href="${ug}" target="_blank" rel="noopener">U.GG</a></span></li>`}).join(""):`<li><span></span><span style="color:var(--soft)">왼쪽에 로비 채팅이나 이름#태그를 넣어 주세요.</span><span></span></li>`;
+ document.getElementById("ms").disabled=!players.length;M.textContent=""}
+T.addEventListener("input",draw);
+R.addEventListener("change",()=>{try{localStorage.setItem("lolpatch.multireg",R.value)}catch(e){}draw()});
+document.getElementById("clr").addEventListener("click",()=>{T.value="";draw();T.focus()});
+document.getElementById("ms").addEventListener("click",async()=>{
+ const reg=REG[R.value],list=players.map(p=>`${p.name}#${p.tag}`).join(", ");
+ let copied=false;try{await navigator.clipboard.writeText(list);copied=true}catch(e){}
+ window.open(`https://op.gg/lol/multisearch/${reg[1]}`,"_blank","noopener");
+ M.textContent=copied?"플레이어 목록을 복사했어요. 열린 OP.GG 멀티서치 칸에 붙여넣기(Ctrl+V) 하세요.":`이 목록을 OP.GG 멀티서치 칸에 붙여넣으세요: ${list}`});
+draw();
+}
+
+</script>
+<script>
+
+{
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V=document.getElementById("recView");
+const REG=[["kr","KR","KR1"],["jp","JP","JP1"],["na","NA","NA1"],["euw","EUW","EUW"],["eune","EUNE","EUNE"],["oce","OCE","OC1"],["br","BR","BR1"],["tr","TR","TR1"],["vn","VN","VN2"],["tw","TW","TW2"],["sg","SG","SG2"]];
+const QUEUE={420:"솔로 랭크",440:"자유 랭크",400:"일반",430:"일반",490:"빠른 대전",450:"칼바람 나락",2400:"아수라장",1700:"아레나",1900:"우르프",900:"우르프"};
+const TIER={IRON:"아이언",BRONZE:"브론즈",SILVER:"실버",GOLD:"골드",PLATINUM:"플래티넘",EMERALD:"에메랄드",DIAMOND:"다이아몬드",MASTER:"마스터",GRANDMASTER:"그랜드마스터",CHALLENGER:"챌린저"};
+let API="",CH={},IT={};
+const get=f=>fetch(f+"?v="+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).catch(()=>null);
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?`${m}분 전`:m<1440?`${Math.round(m/60)}시간 전`:`${Math.round(m/1440)}일 전`};
+const dur=s=>`${Math.floor(s/60)}분 ${s%60}초`;
+
+function setup(){V.innerHTML=`<div class="card setup"><h2 style="font-size:20px">사이트 안 전적 보기는 준비 중이에요</h2>
+ <p style="color:var(--soft);margin:8px 0 0">라이엇 API 키를 연결하면 이 화면에서 바로 전적과 랭킹을 볼 수 있어요. 그 전까지는 아래 버튼으로 OP.GG에서 확인하세요.</p>
+ ${searchForm()}<p class="err" id="er" hidden></p></div>`;bindForm(true)}
+function searchForm(){return `<form class="sf" id="sf" style="margin-top:14px"><label class="vh" for="rg">지역</label><select id="rg">${REG.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}</select>
+ <label class="vh" for="nm">플레이어 이름#태그</label><input id="nm" placeholder="플레이어 이름 + #KR1" autocomplete="off" spellcheck="false"><button class="btn">검색</button></form>`}
+function bindForm(linkOnly){
+ const f=document.getElementById("sf"),rg=document.getElementById("rg"),nm=document.getElementById("nm"),er=document.getElementById("er");
+ try{const s=localStorage.getItem("lolpatch.region");if(s&&REG.some(r=>r[0]===s))rg.value=s}catch(e){}
+ f.addEventListener("submit",e=>{e.preventDefault();const r=REG.find(x=>x[0]===rg.value);let [n,t]=nm.value.split("#");n=(n||"").trim();t=(t||"").trim()||r[2];
+  if(!n){er.textContent="플레이어 이름을 입력해 주세요.";er.hidden=false;return}
+  try{localStorage.setItem("lolpatch.region",rg.value)}catch(e){}
+  if(linkOnly){window.open(`https://op.gg/lol/summoners/${r[0]}/${encodeURIComponent(n)}-${encodeURIComponent(t)}`,"_blank","noopener");return}
+  location.hash=`/records/u=${encodeURIComponent(n)}~${encodeURIComponent(t)}&r=${r[0]}`})}
+
+async function search(name,tag,region){
+ V.innerHTML=`<div class="card">${searchForm()}<p class="err" id="er" hidden></p></div><div id="out">${name?`<p class="state">${esc(name)}#${esc(tag)} 전적을 불러오는 중…</p>`:""}</div>`;bindForm(false);
+ if(name){document.getElementById("nm").value=`${name}#${tag}`;document.getElementById("rg").value=region}
+ if(!name)return;
+ const O=document.getElementById("out");
+ let d;try{const r=await fetch(`${API}/summoner?name=${encodeURIComponent(name)}&tag=${encodeURIComponent(tag)}&region=${region}`);d=await r.json();if(!r.ok)throw new Error(d.error||"오류")}
+ catch(e){O.innerHTML=`<p class="err">${esc(e.message||"전적을 불러오지 못했어요.")}</p>`;return}
+ const lg=q=>d.leagues.find(l=>l.queue===q);
+ const lgCard=(t,l)=>{if(!l)return `<div class="card lg"><h3>${t}</h3><div class="t">랭크 없음</div><div class="s">이번 시즌 배치 전이에요</div></div>`;
+  const wr=Math.round(l.wins/(l.wins+l.losses)*100);
+  return `<div class="card lg"><h3>${t}</h3><div class="t">${esc(TIER[l.tier]||l.tier)} ${["MASTER","GRANDMASTER","CHALLENGER"].includes(l.tier)?"":esc(l.rank)} · ${l.lp} LP</div><div class="s">${l.wins}승 ${l.losses}패 · 승률 ${wr}%</div><div class="bar2"><i style="width:${wr}%"></i></div></div>`};
+ const cn=id=>CH[id]||id, inm=id=>IT[id]||"";
+ O.innerHTML=`<div class="prof"><div class="card who"><h2>${esc(d.name)} <span>#${esc(d.tag)}</span></h2><p>레벨 ${esc(d.level??"-")} · ${esc(region.toUpperCase())} · ${ago(d.fetchedAt)} 갱신</p></div>${lgCard("솔로 랭크",lg("RANKED_SOLO_5x5"))}${lgCard("자유 랭크",lg("RANKED_FLEX_SR"))}</div>
+ <div class="ml">${d.matches.map(m=>{const ratio=m.d?((m.k+m.a)/m.d).toFixed(2):"Perfect";const items=m.items.filter(Boolean).map(inm).filter(Boolean);
+  return `<article class="m ${m.remake?"r":m.win?"w":""}"><div class="q"><b>${esc(QUEUE[m.queue]||m.mode)}</b><span>${ago(m.start)}</span><span class="res">${m.remake?"다시하기":m.win?"승리":"패배"}</span><span>${dur(m.duration)}</span></div>
+   <div class="c"><span class="mono" aria-hidden="true">${esc(cn(m.champion).charAt(0))}</span><div><b>${esc(cn(m.champion))}</b><span>${m.champLevel}레벨</span></div></div>
+   <div class="kda"><b>${m.k} / <i>${m.d}</i> / ${m.a}</b><span>KDA ${ratio} · 킬관여 ${m.kp}%</span><span>CS ${m.cs} (${(m.cs/(m.duration/60)).toFixed(1)}) · 시야 ${m.vision}</span></div>
+   <div class="its">${items.map(n=>`<span>${esc(n)}</span>`).join("")||'<span>아이템 정보 없음</span>'}</div></article>`}).join("")||'<p class="state">최근 게임이 없어요.</p>'}</div>`;
+}
+async function rank(){
+ V.innerHTML=`<div class="card"><form class="sf" id="rf"><label class="vh" for="rr">지역</label><select id="rr">${REG.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join("")}</select>
+  <label class="vh" for="rq">큐</label><select id="rq"><option value="solo">솔로 랭크</option><option value="flex">자유 랭크</option></select></form><div id="rk" style="margin-top:14px"><p class="state">불러오는 중…</p></div></div>`;
+ const rr=document.getElementById("rr"),rq=document.getElementById("rq");
+ try{const s=localStorage.getItem("lolpatch.region");if(s&&REG.some(r=>r[0]===s))rr.value=s}catch(e){}
+ const go=async()=>{const K=document.getElementById("rk");K.innerHTML='<p class="state">불러오는 중…</p>';
+  try{const r=await fetch(`${API}/ranking?region=${rr.value}&queue=${rq.value}`);const d=await r.json();if(!r.ok)throw new Error(d.error);
+   K.innerHTML=`<div class="scroll"><table><thead><tr><th>#</th><th>플레이어</th><th>LP</th><th>승/패</th><th>승률</th></tr></thead><tbody>${d.entries.map(e=>`<tr><td class="n">${e.rank}</td><td><b>${esc(e.name||"(이름 비공개)")}</b>${e.tag?` <span style="color:var(--soft)">#${esc(e.tag)}</span>`:""}</td><td>${e.lp}</td><td>${e.wins}승 ${e.losses}패</td><td>${Math.round(e.wins/(e.wins+e.losses)*100)}%</td></tr>`).join("")}</tbody></table></div><p class="note">${ago(d.fetchedAt)} 기준 · 1시간마다 새로 불러와요</p>`}
+  catch(e){K.innerHTML=`<p class="err">${esc(e.message||"랭킹을 불러오지 못했어요.")}</p>`}};
+ rr.addEventListener("change",go);rq.addEventListener("change",go);go();
+}
+function route(){const h=location.hash.replace(/^#\/records\/?/,"");const v=h.startsWith("rank")?"rank":"search";
+ document.querySelectorAll("#v-records .tabs2 a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v?"page":"false"));
+ if(!API){if(v==="rank")V.innerHTML='<div class="card"><p class="state">챌린저 랭킹은 라이엇 API 키를 연결하면 보여요.</p></div>';else setup();return}
+ if(v==="rank")return rank();
+ const p=new URLSearchParams(h);const u=p.get("u");
+ if(u){const [n,t]=u.split("~");search(n,t||"KR1",p.get("r")||"kr")}else search()}
+(async()=>{
+ const [cfg,ch,it]=await Promise.all([get("data/config.json"),get("data/dd/champions.json"),get("data/dd/items.json")]);
+ API=(cfg&&typeof cfg.api==="string"&&cfg.api.startsWith("https://"))?cfg.api.replace(/\/$/,""):"";
+ if(ch)for(const c of ch.champions)CH[c.id]=c.name;
+ if(it)for(const i of it.items)IT[i.id]=i.name;
+ window.VIEWS.records=route;if(location.hash.startsWith("#/records"))route();
+})();
+}
+
+</script>
+<script>{const f=()=>window.dispatchEvent(new HashChangeEvent("hashchange"));f()}</script>
 </body>
 </html>
