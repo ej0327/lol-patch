@@ -191,6 +191,56 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
 .meta2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .meta2 .stat b{font-size:15px}
 
+/* 1:1 vs */
+:root{--ca:#14b8a6;--cb:#8b5cf6}
+.vlane{display:flex;gap:4px;flex-wrap:wrap}
+.vlane button{border:1px solid var(--line);background:var(--panel);color:var(--soft);border-radius:8px;padding:6px 12px;min-height:40px;cursor:pointer;font-weight:700;display:flex;align-items:center;gap:6px}
+.vlane button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.vsb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:16px;align-items:start}
+.vsm{padding:0 0 20px}
+.vsm h3{font-size:17px;font-weight:800;padding:14px 18px;border-bottom:1px solid var(--line)}
+.vtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px clamp(14px,4vw,40px) 8px}
+.vtop .ic{width:92px;height:92px;border-radius:50%;border:4px solid var(--ca)}
+.vtop .ic.b{border-color:var(--cb)}
+.vwr{display:grid;gap:8px}
+.vwr .nums{display:flex;justify-content:space-between;font:800 clamp(22px,3vw,30px) var(--display);font-variant-numeric:tabular-nums}
+.vbar{display:flex;height:26px;border-radius:6px;overflow:hidden;font-size:13px;font-weight:700;color:#fff}
+.vbar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.vbar .a{background:var(--ca)}.vbar .b{background:var(--cb);justify-content:flex-end}
+.vgames{text-align:center;color:var(--soft);font-size:13px}
+.vrows{display:grid;gap:18px;padding:16px clamp(14px,4vw,40px) 0}
+.vr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:4px 12px}
+.vr .l,.vr .r{font:400 clamp(17px,2.2vw,22px) var(--display);color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vr .r{text-align:right}
+.vr .l.w{color:var(--ca);font-weight:800}.vr .r.w{color:var(--cb);font-weight:800}
+.vr .k{text-align:center;color:var(--soft);font-size:13px;padding-bottom:3px}
+.vr .t{grid-column:1/-1;height:8px;border-radius:4px;background:var(--panel2);display:flex;overflow:hidden}
+.vr .t i{display:block;height:100%}
+.vr .t i.a{background:var(--ca)}.vr .t i.b{background:var(--cb);margin-left:auto}
+.vsep{grid-column:1/-1;border-top:1px dashed var(--line);margin:4px 0 -4px;padding-top:10px;color:var(--soft);font-size:12px}
+.vnote{margin:18px clamp(14px,4vw,40px) 0;color:var(--soft);font-size:13px}
+.vnote button{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:99px;padding:4px 10px 4px 4px;margin:6px 6px 0 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.vnote .ic{width:22px;height:22px;border-radius:50%}
+.vsr{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+.vhd,.vit{display:grid;grid-template-columns:28px minmax(0,1fr) 64px 64px;gap:10px;align-items:center;padding:0 14px}
+.vhd{font-size:12px;color:var(--soft);border-bottom:1px solid var(--line);height:38px}
+.vhd button{all:unset;cursor:pointer;text-align:right;height:100%;display:flex;align-items:center;justify-content:flex-end}
+.vhd button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.vlist{max-height:min(620px,calc(100vh - 220px));overflow:auto}
+.vit{width:100%;border:0;border-bottom:1px solid var(--line);background:none;min-height:52px;cursor:pointer;text-align:left}
+.vit:hover{background:var(--panel2)}
+.vit[aria-pressed=true]{background:var(--accentSoft)}
+.vit .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}
+.vit[aria-pressed=true] .rd{border-color:var(--cb);box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 10px var(--cb)}
+.vit .nm{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
+.vit .nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vit .w,.vit .g{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.vit .w.hi{color:var(--accent);font-weight:700}.vit .g{color:var(--soft)}
+.vit .dt{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tsp);margin-left:4px;vertical-align:middle}
+.vsbtn{margin-top:12px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
+@media(max-width:980px){.vsb{grid-template-columns:minmax(0,1fr)}.vsr{position:static}.vlist{max-height:360px}}
+@media(max-width:600px){.vtop{gap:10px}.vtop .ic{width:56px;height:56px;border-width:3px}.vhd,.vit{grid-template-columns:22px minmax(0,1fr) 56px 50px;gap:6px;padding:0 10px}}
+
 /* archive */
 .rows{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
 .row{display:grid;grid-template-columns:5em 7.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
@@ -271,6 +321,15 @@ table.tt{width:100%;border-collapse:collapse;font-size:14px}
     <div class="tbl" id="tiers"></div>
     <p class="tnote" id="tierNote"></p>
    </div>
+  </div>
+  <div class="sh" id="vs-h" style="margin-top:36px"><div><h2>1:1 비교</h2><p id="vsMeta">왼쪽에서 챔피언을 고르고, 오른쪽 목록에서 상대를 고르세요.</p></div><div class="vlane" id="vsLane" role="group" aria-label="포지션"></div></div>
+  <div class="vsb">
+   <div class="pane vsm" id="vsMain" aria-live="polite"><div class="state" style="padding:20px">맞대결 데이터를 불러오는 중…</div></div>
+   <aside class="pane vsr" aria-label="상대 챔피언 목록">
+    <div class="srch" style="padding:10px"><label for="vsQ" class="vh">상대 챔피언 검색</label><input id="vsQ" type="search" placeholder="상대 챔피언 검색" autocomplete="off"></div>
+    <div class="vhd"><span></span><span>챔피언</span><button type="button" data-s="wr">승률</button><button type="button" data-s="g">게임</button></div>
+    <div class="vlist" id="vsList"></div>
+   </aside>
   </div>
  </div>
 </section>
@@ -418,7 +477,7 @@ function renderDetail(){
   return}
  const c=TCLS[x.tier];
  const byWr=[...list].sort((a,b)=>(num(b.wr)||0)-(num(a.wr)||0)),rank=byWr.findIndex(e=>e.name===x.name)+1;
- const cl=(arr,hi)=>arr&&arr.length?`<ul class="cl">${arr.map(o=>`<li>${icon(o.name)}<span>${esc(o.name)}</span><em class="${hi?"":"lo"}">${pct(o.wr)}</em></li>`).join("")}</ul>`:'<div class="nod">이 챔피언은 아직 카운터 데이터가 없어요. 표본이 충분히 쌓이면 추가돼요.</div>';
+ const cl=(arr,hi)=>arr&&arr.length?`<ul class="cl">${arr.map(o=>`<li data-b="${esc(o.name)}" style="cursor:pointer" title="${esc(x.name)} vs ${esc(o.name)} 비교">${icon(o.name)}<span>${esc(o.name)}</span><em class="${hi?"":"lo"}">${pct(o.wr)}</em></li>`).join("")}</ul>`:'<div class="nod">이 챔피언은 아직 카운터 데이터가 없어요. 표본이 충분히 쌓이면 추가돼요.</div>';
  const ct=x.counters||{};
  const right=isMode(r)?`<div class="cbox"><h4>${r==="mayhem"?"추천 증강":"칼바람 팁"}</h4>${r==="mayhem"?(x.aug?`<p>이 챔피언과 함께 많이 고르는 S+ 증강</p><ul class="pills"><li>${esc(x.aug)}</li></ul>`:'<div class="nod">증강은 게임마다 다르게 제시돼요. 이 챔피언은 아직 추천 증강 데이터가 없어요.</div>'):`<div class="nod">칼바람은 포지션 구분이 없어서 카운터 대신 전체 승률·픽률 순위로 보여드려요. 승률 순위가 높을수록 랜덤으로 받았을 때 이기기 쉬운 챔피언이에요.</div>`}</div>`
   :`<div class="cbox"><h4>상대하기 어려운 챔피언</h4><p>${esc(x.name)}의 승률이 가장 낮은 상대</p>${cl(ct.weak,false)}</div>
@@ -427,7 +486,7 @@ function renderDetail(){
  const m=metaFor(r);
  D.innerHTML=`<div><div class="prof"><div class="port">${icon(x.name)}<small class="tb ${c}">${esc(TNAME(x.tier))}</small></div>
    <div><h3>${esc(x.name)}${x.star?" ★":""}</h3>${ttl}<div class="sub">${esc(m.label||RN[r])} · ${esc(m.patch||"")} 패치</div></div></div>
-   <div class="stats"><div class="stat"><span>승률</span><b>${pct(x.wr)}</b></div><div class="stat"><span>픽률</span><b>${pct(x.pick)}</b></div><div class="stat"><span>밴률</span><b>${pct(x.ban)}</b></div><div class="stat"><span>${RN[r]} 승률 순위</span><b>${rank} / ${list.length}</b></div></div></div>
+   <div class="stats"><div class="stat"><span>승률</span><b>${pct(x.wr)}</b></div><div class="stat"><span>픽률</span><b>${pct(x.pick)}</b></div><div class="stat"><span>밴률</span><b>${pct(x.ban)}</b></div><div class="stat"><span>${RN[r]} 승률 순위</span><b>${rank} / ${list.length}</b></div></div>${isMode(r)?"":`<button type="button" class="vsbtn">⇄ 다른 챔피언과 1:1 비교</button>`}</div>
   <div class="ctr${one?" one":""}">${right}</div>${buildHTML(x.name,r)}`;
 }
 function renderTabs(){document.getElementById("tabs").innerHTML=ROLES.map(([k,n])=>`${k==="aram"?'<span class="sep" aria-hidden="true"></span>':""}<button type="button" data-r="${k}" aria-pressed="${k===role}">${n}</button>`).join("")}
@@ -438,6 +497,7 @@ function renderTiers(){
  {const m=metaFor(role==="all"?"top":role);M.textContent=`${isMode(role)?m.label:"소환사의 협곡"} · ${m.patch||""} 패치 · ${m.elo||""}${tiers.updated?" · "+fmtISO(tiers.updated)+" 업데이트":""}`;}
  const list=rows(role).filter(x=>TORD[x.tier]!=null);
  const n=v=>num(v)??-1;
+ if(typeof renderVS==="function")setTimeout(renderVS);
  list.sort(sortKey==="tier"?(a,b)=>TORD[a.tier]-TORD[b.tier]||n(b.wr)-n(a.wr):(a,b)=>n(b[sortKey])-n(a[sortKey]));
  renderDetail();
  if(!list.length){T.innerHTML='<div class="state" style="padding:20px">이 포지션 정보가 아직 없어요.</div>';return}
@@ -492,6 +552,59 @@ document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.cl
  if(sel&&role!=="all"&&!((tiers&&tiers.roles[role])||[]).some(x=>x.name===sel)){sel=null;selRole=null}else if(sel&&role!=="all")selRole=role;
  if(LANES.includes(role)||role==="all"){filt=role}renderTiers();renderGrid()});
 
+/* ---------- 1:1 비교 ---------- */
+let MU=null,MUerr=false,vsA=null,vsL=null,vsB=null,vsSort="g",vsQ="";
+const tierEntry=(l,n)=>tiers&&((tiers.roles&&tiers.roles[l])||[]).find(x=>x.name===n);
+function vsLanes(a){return MU?LANES.filter(l=>MU.lanes[l]&&MU.lanes[l][a]):[]}
+function vsSync(){ // 위의 선택(sel/selRole)을 따라갑니다
+ if(!sel)return;
+ if(vsA!==sel){vsA=sel;vsB=null;vsQ="";document.getElementById("vsQ").value=""}
+ const ls=vsLanes(vsA);
+ if(LANES.includes(selRole)&&ls.includes(selRole))vsL=selRole;
+ else if(!ls.includes(vsL))vsL=ls.length?ls.slice().sort((x,y)=>((tierEntry(y,vsA)||{}).rr||0)-((tierEntry(x,vsA)||{}).rr||0))[0]:null;
+}
+function vsRow(k,a,b,fmt,lowWins){
+ if(a==null||b==null)return "";
+ const aw=lowWins?a<b:a>b,bw=lowWins?b<a:b>a,sum=lowWins?(1/a+1/b):(a+b);
+ const sa=sum>0?(lowWins?(1/a)/sum:a/sum)*100:50;
+ return `<div class="vr"><span class="l${aw?" w":""}">${fmt(a)}</span><span class="k">${k}</span><span class="r${bw?" w":""}">${fmt(b)}</span><div class="t">${aw?`<i class="a" style="width:${sa.toFixed(1)}%"></i>`:bw?`<i class="b" style="width:${(100-sa).toFixed(1)}%"></i>`:""}</div></div>`;
+}
+const fP=v=>v.toFixed(2)+"%",fK=v=>v.toFixed(2)+" : 1",fN=v=>Math.round(v).toLocaleString("ko-KR"),fT=v=>`${Math.floor(v/60)}'${String(Math.round(v%60)).padStart(2,"0")}"`;
+function renderVS(){
+ const M=document.getElementById("vsMain"),Lst=document.getElementById("vsList"),LB=document.getElementById("vsLane"),meta=document.getElementById("vsMeta");
+ document.querySelectorAll(".vhd button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===vsSort));
+ if(!MU){M.innerHTML=`<div class="state" style="padding:20px">${MUerr?"맞대결 데이터가 아직 없어요. 매주 목요일 OP.GG 갱신 때 함께 만들어져요.":"맞대결 데이터를 불러오는 중…"}</div>`;Lst.innerHTML="";LB.innerHTML="";return}
+ vsSync();
+ const ls=vsLanes(vsA);
+ LB.innerHTML=ls.map(l=>{const e=tierEntry(l,vsA);return `<button type="button" data-l="${l}" aria-pressed="${l===vsL}" title="${RN[l]}">${rsvg(l,18)}${RN[l]}${e&&e.rr!=null?` ${e.rr}%`:""}</button>`}).join("");
+ meta.textContent=`OP.GG ${MU.patch||""} 패치 · 에메랄드 이상 · ${MU.updated?fmtISO(MU.updated)+" 업데이트":""}`;
+ const E=vsA&&vsL&&MU.lanes[vsL][vsA];
+ if(!E){M.innerHTML=`<div class="state" style="padding:20px">${vsA?`${esc(vsA)}의 맞대결 데이터가 없어요. 표본이 적은 챔피언이에요.`:"위에서 챔피언을 골라 주세요."}</div>`;Lst.innerHTML="";return}
+ const byG=[...E.vs].sort((a,b)=>b[1]-a[1]);
+ if(!vsB||!E.vs.some(v=>v[0]===vsB))vsB=byG[0][0];
+ const v=E.vs.find(x=>x[0]===vsB),wr=v[2],d=E.d&&E.d[vsB];
+ const ea=tierEntry(vsL,vsA)||{},eb=tierEntry(vsL,vsB)||{};
+ let rows="";
+ if(d){rows+=vsRow("라인킬 확률",d.lk&&d.lk[0],d.lk&&d.lk[1],fP)+vsRow("KDA",d.kda&&d.kda[0],d.kda&&d.kda[1],fK)+vsRow("킬 관여율",d.kp&&d.kp[0],d.kp&&d.kp[1],fP)+vsRow("챔피언에게 가한 피해량",d.dmg&&d.dmg[0],d.dmg&&d.dmg[1],fN)+vsRow("라인 첫 타워 파괴 시간",d.tw&&d.tw[0],d.tw&&d.tw[1],fT,true)}
+ rows+=vsRow("맞대결 승률",wr,100-wr,fP);
+ const gen=vsRow(`${RN[vsL]} 승률`,ea.wr,eb.wr,fP)+vsRow(`${RN[vsL]} 픽률`,ea.pick,eb.pick,fP)+vsRow("밴률",ea.ban,eb.ban,fP)+vsRow("티어",ea.tier!=null?+ea.tier:null,eb.tier!=null?+eb.tier:null,t=>t+"티어",true);
+ if(gen)rows+=`<div class="vsep">이번 패치 전체 성적</div>${gen}`;
+ const det=Object.keys(E.d||{});
+ M.innerHTML=`<h3>${esc(vsA)} vs ${esc(vsB)}</h3>
+  <div class="vtop">${icon(vsA)}<div class="vwr"><div class="nums"><span>${fP(wr)}</span><span>${fP(100-wr)}</span></div><div class="vbar"><span class="a" style="width:${wr}%">${esc(vsA)}</span><span class="b" style="width:${100-wr}%">${esc(vsB)}</span></div><div class="vgames">${RN[vsL]} 맞대결 ${v[1].toLocaleString("ko-KR")}게임</div></div>${icon(vsB,"b")}</div>
+  <div class="vrows">${rows}</div>
+  ${d?"":`<div class="vnote">라인킬·KDA 같은 상세 비교는 가장 많이 만나는 상대 ${MU.detailTop||5}명만 있어요.${det.length?"<br>"+det.map(n=>`<button type="button" data-b="${esc(n)}">${icon(n)}${esc(n)}</button>`).join(""):""}</div>`}`;
+ const q=norm(vsQ);
+ const list=[...E.vs].filter(x=>!q||norm(x[0]).includes(q)).sort(vsSort==="g"?(a,b)=>b[1]-a[1]:(a,b)=>b[2]-a[2]);
+ Lst.innerHTML=list.map(x=>`<button type="button" class="vit" data-b="${esc(x[0])}" aria-pressed="${x[0]===vsB}"><span class="rd" aria-hidden="true"></span><span class="nm">${icon(x[0])}<span>${esc(x[0])}${E.d&&E.d[x[0]]?'<i class="dt" title="상세 비교 있음"></i>':""}</span></span><span class="w${x[2]>=50?" hi":""}">${fP(x[2])}</span><span class="g">${x[1].toLocaleString("ko-KR")}</span></button>`).join("")||'<div class="gn" style="padding:14px">찾는 상대가 없어요.</div>';
+}
+document.getElementById("vsList").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){vsB=b.dataset.b;renderVS()}});
+document.getElementById("vsMain").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){vsB=b.dataset.b;renderVS()}});
+document.getElementById("vsLane").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b){vsL=b.dataset.l;vsB=null;renderVS()}});
+document.querySelector(".vhd").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){vsSort=b.dataset.s;renderVS()}});
+document.getElementById("vsQ").addEventListener("input",e=>{vsQ=e.target.value;renderVS()});
+document.getElementById("detail").addEventListener("click",e=>{const li=e.target.closest(".cl li[data-b]"),go=e.target.closest(".vsbtn");if(!li&&!go)return;vsSync();if(li)vsB=li.dataset.b;renderVS();document.getElementById("vs-h").scrollIntoView({block:"start",behavior:"smooth"})});
+
 renderTiers();renderGrid();
 render();setInterval(tick,30000);
 
@@ -512,6 +625,7 @@ render();setInterval(tick,30000);
  if(tiers){const all=rows("all").sort((a,b)=>TORD[a.tier]-TORD[b.tier]||(b.wr||0)-(a.wr||0)),first=all.find(x=>x.star&&x.counters)||all.find(x=>x.counters)||all[0];if(first){sel=first.name;selRole=first.r}}
  if(!patches.length)document.getElementById("latest").innerHTML='<div class="state">패치 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
  render();renderTiers();renderGrid();
+ load("matchups.json").then(m=>{if(m&&m.lanes){MU=m}else MUerr=true;renderVS()});
  const ck=document.getElementById("checked");if(ck&&auto&&auto.checkedAt){const d=new Date(auto.checkedAt);ck.textContent=`마지막 자동 확인: ${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} · 게임 버전 ${auto.version||""}`}
 })();
 }
