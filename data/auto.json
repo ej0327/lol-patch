@@ -1,1 +1,1352 @@
-{"version":null,"current":{"num":"26.23","seq":2623},"patches":[],"champions":[],"checkedAt":null}
+{
+ "version": "16.23.1",
+ "current": {
+  "num": "26.23",
+  "seq": 2623
+ },
+ "patches": [],
+ "champions": [
+  {
+   "id": "Garen",
+   "name": "가렌",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Galio",
+   "name": "갈리오",
+   "tags": [
+    "Tank",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Gangplank",
+   "name": "갱플랭크",
+   "tags": [
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Gragas",
+   "name": "그라가스",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Graves",
+   "name": "그레이브즈",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Gwen",
+   "name": "그웬",
+   "tags": [
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Gnar",
+   "name": "나르",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Nami",
+   "name": "나미",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Nasus",
+   "name": "나서스",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Naafiri",
+   "name": "나피리",
+   "tags": [
+    "Assassin",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Nautilus",
+   "name": "노틸러스",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "Nocturne",
+   "name": "녹턴",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Nunu",
+   "name": "누누와 윌럼프",
+   "tags": [
+    "Tank",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Nidalee",
+   "name": "니달리",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Neeko",
+   "name": "니코",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Nilah",
+   "name": "닐라",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Darius",
+   "name": "다리우스",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Diana",
+   "name": "다이애나",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Draven",
+   "name": "드레이븐",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Ryze",
+   "name": "라이즈",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Rakan",
+   "name": "라칸",
+   "tags": [
+    "Support"
+   ]
+  },
+  {
+   "id": "Rammus",
+   "name": "람머스",
+   "tags": [
+    "Tank"
+   ]
+  },
+  {
+   "id": "Lux",
+   "name": "럭스",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Rumble",
+   "name": "럼블",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Renata",
+   "name": "레나타 글라스크",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Renekton",
+   "name": "레넥톤",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Leona",
+   "name": "레오나",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "RekSai",
+   "name": "렉사이",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Rell",
+   "name": "렐",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "Rengar",
+   "name": "렝가",
+   "tags": [
+    "Assassin",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Locke",
+   "name": "로크",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Lucian",
+   "name": "루시안",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Lulu",
+   "name": "룰루",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Leblanc",
+   "name": "르블랑",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "LeeSin",
+   "name": "리 신",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Riven",
+   "name": "리븐",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Lissandra",
+   "name": "리산드라",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Lillia",
+   "name": "릴리아",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ]
+  },
+  {
+   "id": "MasterYi",
+   "name": "마스터 이",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Maokai",
+   "name": "마오카이",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "Malzahar",
+   "name": "말자하",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Malphite",
+   "name": "말파이트",
+   "tags": [
+    "Tank",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Mel",
+   "name": "멜",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Mordekaiser",
+   "name": "모데카이저",
+   "tags": [
+    "Fighter",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Morgana",
+   "name": "모르가나",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "DrMundo",
+   "name": "문도 박사",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "MissFortune",
+   "name": "미스 포츈",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Milio",
+   "name": "밀리오",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Bard",
+   "name": "바드",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Varus",
+   "name": "바루스",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Vi",
+   "name": "바이",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Veigar",
+   "name": "베이가",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Vayne",
+   "name": "베인",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Vex",
+   "name": "벡스",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Belveth",
+   "name": "벨베스",
+   "tags": [
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Velkoz",
+   "name": "벨코즈",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Volibear",
+   "name": "볼리베어",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Braum",
+   "name": "브라움",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "Briar",
+   "name": "브라이어",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Brand",
+   "name": "브랜드",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Vladimir",
+   "name": "블라디미르",
+   "tags": [
+    "Mage",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Blitzcrank",
+   "name": "블리츠크랭크",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "Viego",
+   "name": "비에고",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Viktor",
+   "name": "빅토르",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Poppy",
+   "name": "뽀삐",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Samira",
+   "name": "사미라",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Sion",
+   "name": "사이온",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Sylas",
+   "name": "사일러스",
+   "tags": [
+    "Mage",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Shaco",
+   "name": "샤코",
+   "tags": [
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Senna",
+   "name": "세나",
+   "tags": [
+    "Support",
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Seraphine",
+   "name": "세라핀",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Sejuani",
+   "name": "세주아니",
+   "tags": [
+    "Tank"
+   ]
+  },
+  {
+   "id": "Sett",
+   "name": "세트",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Sona",
+   "name": "소나",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Soraka",
+   "name": "소라카",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Shen",
+   "name": "쉔",
+   "tags": [
+    "Tank"
+   ]
+  },
+  {
+   "id": "Shyvana",
+   "name": "쉬바나",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Smolder",
+   "name": "스몰더",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Swain",
+   "name": "스웨인",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Skarner",
+   "name": "스카너",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Sivir",
+   "name": "시비르",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "XinZhao",
+   "name": "신 짜오",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Syndra",
+   "name": "신드라",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Singed",
+   "name": "신지드",
+   "tags": [
+    "Tank",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Thresh",
+   "name": "쓰레쉬",
+   "tags": [
+    "Support",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Ahri",
+   "name": "아리",
+   "tags": [
+    "Mage",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Amumu",
+   "name": "아무무",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "AurelionSol",
+   "name": "아우렐리온 솔",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Ivern",
+   "name": "아이번",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Azir",
+   "name": "아지르",
+   "tags": [
+    "Mage",
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Akali",
+   "name": "아칼리",
+   "tags": [
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Akshan",
+   "name": "아크샨",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Aatrox",
+   "name": "아트록스",
+   "tags": [
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Aphelios",
+   "name": "아펠리오스",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Alistar",
+   "name": "알리스타",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "Ambessa",
+   "name": "암베사",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Annie",
+   "name": "애니",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Anivia",
+   "name": "애니비아",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Ashe",
+   "name": "애쉬",
+   "tags": [
+    "Marksman",
+    "Support"
+   ]
+  },
+  {
+   "id": "Yasuo",
+   "name": "야스오",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Ekko",
+   "name": "에코",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Elise",
+   "name": "엘리스",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "MonkeyKing",
+   "name": "오공",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Aurora",
+   "name": "오로라",
+   "tags": [
+    "Mage",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Ornn",
+   "name": "오른",
+   "tags": [
+    "Tank"
+   ]
+  },
+  {
+   "id": "Orianna",
+   "name": "오리아나",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Olaf",
+   "name": "올라프",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Yone",
+   "name": "요네",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Yorick",
+   "name": "요릭",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Udyr",
+   "name": "우디르",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Urgot",
+   "name": "우르곳",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Warwick",
+   "name": "워윅",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Yunara",
+   "name": "유나라",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Yuumi",
+   "name": "유미",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Irelia",
+   "name": "이렐리아",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Evelynn",
+   "name": "이블린",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Ezreal",
+   "name": "이즈리얼",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Illaoi",
+   "name": "일라오이",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "JarvanIV",
+   "name": "자르반 4세",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Xayah",
+   "name": "자야",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Zyra",
+   "name": "자이라",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Zac",
+   "name": "자크",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Zaahen",
+   "name": "자헨",
+   "tags": [
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Janna",
+   "name": "잔나",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Jax",
+   "name": "잭스",
+   "tags": [
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Zed",
+   "name": "제드",
+   "tags": [
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Xerath",
+   "name": "제라스",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Zeri",
+   "name": "제리",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Jayce",
+   "name": "제이스",
+   "tags": [
+    "Fighter",
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Zoe",
+   "name": "조이",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Ziggs",
+   "name": "직스",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Jhin",
+   "name": "진",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Zilean",
+   "name": "질리언",
+   "tags": [
+    "Support",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Jinx",
+   "name": "징크스",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Chogath",
+   "name": "초가스",
+   "tags": [
+    "Tank",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Karma",
+   "name": "카르마",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Camille",
+   "name": "카밀",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Kassadin",
+   "name": "카사딘",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Karthus",
+   "name": "카서스",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Cassiopeia",
+   "name": "카시오페아",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Kaisa",
+   "name": "카이사",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Khazix",
+   "name": "카직스",
+   "tags": [
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Katarina",
+   "name": "카타리나",
+   "tags": [
+    "Assassin",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Kalista",
+   "name": "칼리스타",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Kennen",
+   "name": "케넨",
+   "tags": [
+    "Mage"
+   ]
+  },
+  {
+   "id": "Caitlyn",
+   "name": "케이틀린",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Kayn",
+   "name": "케인",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Kayle",
+   "name": "케일",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "KogMaw",
+   "name": "코그모",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Corki",
+   "name": "코르키",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Quinn",
+   "name": "퀸",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "KSante",
+   "name": "크산테",
+   "tags": [
+    "Tank",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Kled",
+   "name": "클레드",
+   "tags": [
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Qiyana",
+   "name": "키아나",
+   "tags": [
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Kindred",
+   "name": "킨드레드",
+   "tags": [
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Taric",
+   "name": "타릭",
+   "tags": [
+    "Support",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Talon",
+   "name": "탈론",
+   "tags": [
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Taliyah",
+   "name": "탈리야",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "TahmKench",
+   "name": "탐 켄치",
+   "tags": [
+    "Tank",
+    "Support"
+   ]
+  },
+  {
+   "id": "Trundle",
+   "name": "트런들",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Tristana",
+   "name": "트리스타나",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Tryndamere",
+   "name": "트린다미어",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "TwistedFate",
+   "name": "트위스티드 페이트",
+   "tags": [
+    "Mage",
+    "Marksman"
+   ]
+  },
+  {
+   "id": "Twitch",
+   "name": "트위치",
+   "tags": [
+    "Marksman",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Teemo",
+   "name": "티모",
+   "tags": [
+    "Marksman",
+    "Mage"
+   ]
+  },
+  {
+   "id": "Pyke",
+   "name": "파이크",
+   "tags": [
+    "Support",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Pantheon",
+   "name": "판테온",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Fiddlesticks",
+   "name": "피들스틱",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Fiora",
+   "name": "피오라",
+   "tags": [
+    "Fighter",
+    "Assassin"
+   ]
+  },
+  {
+   "id": "Fizz",
+   "name": "피즈",
+   "tags": [
+    "Assassin",
+    "Fighter"
+   ]
+  },
+  {
+   "id": "Heimerdinger",
+   "name": "하이머딩거",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  },
+  {
+   "id": "Hecarim",
+   "name": "헤카림",
+   "tags": [
+    "Fighter",
+    "Tank"
+   ]
+  },
+  {
+   "id": "Hwei",
+   "name": "흐웨이",
+   "tags": [
+    "Mage",
+    "Support"
+   ]
+  }
+ ],
+ "checkedAt": "2026-12-02T02:42:45.508Z"
+}
