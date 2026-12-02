@@ -1,0 +1,63 @@
+name: 패치 확인 및 사이트 배포
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # 매일 한국 시간 낮 12시 17분
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      new_patch: ${{ steps.check.outputs.new_patch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 라이엇 공식 데이터 확인
+        id: check
+        run: node scripts/update.mjs
+      - name: 바뀐 데이터 저장
+        run: |
+          git config user.name "patch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "데이터 자동 업데이트"
+          git push
+      - name: 새 패치 알림 만들기
+        if: steps.check.outputs.new_patch != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.check.outputs.title }}
+          BODY: ${{ steps.check.outputs.body }}
+        run: gh issue create --title "$TITLE" --body "$BODY"
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
