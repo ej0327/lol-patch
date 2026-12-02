@@ -106,6 +106,6 @@ await writeJSON("schedule.json", schedule);
 
 if (newPatch && process.env.GITHUB_OUTPUT) {
   const title = `롤 ${newPatch.num} 패치 적용`;
-  const body = [`${newPatch.num} 패치가 감지됐어요.`, newPatch.changed.length ? `변경된 챔피언: ${newPatch.changed.join(", ")}` : "", `공식 패치 노트: ${newPatch.url}`, "", "티어리스트(data/tiers.json)는 직접 갱신해야 최신 메타가 반영돼요."].filter(Boolean).join("\n");
+  const body = [`${newPatch.num} 패치가 감지됐어요.`, newPatch.changed.length ? `변경된 챔피언: ${newPatch.changed.join(", ")}` : "", `공식 패치 노트: ${newPatch.url}`, "", "협곡 티어는 매주 목요일 OP.GG 기준으로 자동 갱신돼요. 칼바람·증바람 티어와 템트리는 직접 갱신해야 해요."].filter(Boolean).join("\n");
   await fs.appendFile(process.env.GITHUB_OUTPUT, `new_patch=${newPatch.num}\ntitle=${title}\nbody<<EOF\n${body}\nEOF\n`);
 }
