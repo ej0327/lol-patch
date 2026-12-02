@@ -45,7 +45,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "데이터 자동 업데이트"
-          git push
+          # 업로드가 연달아 있으면 원격이 먼저 바뀌어 있을 수 있어서, 최신을 받아 위에 얹은 뒤 올립니다
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
       - name: 새 패치 알림 만들기
         if: steps.check.outputs.new_patch != ''
         env:
