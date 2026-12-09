@@ -1,10 +1,40 @@
 {
- "version": "16.23.1",
+ "version": "16.24.1",
  "current": {
-  "num": "26.23",
-  "seq": 2623
+  "num": "26.24",
+  "seq": 2624
  },
- "patches": [],
+ "patches": [
+  {
+   "num": "26.24",
+   "seq": 2624,
+   "date": "2026-12-09",
+   "headline": "챔피언 18명 변경",
+   "summary": "자동으로 감지된 패치예요. 자세한 변경 수치는 공식 패치 노트에서 확인하세요.",
+   "changed": [
+    "아크샨",
+    "브라이어",
+    "다리우스",
+    "에코",
+    "아이번",
+    "카이사",
+    "케넨",
+    "레오나",
+    "니코",
+    "녹턴",
+    "럼블",
+    "라이즈",
+    "샤코",
+    "베인",
+    "오공",
+    "자야",
+    "직스",
+    "우르곳"
+   ],
+   "url": "https://www.leagueoflegends.com/ko-kr/news/game-updates/league-of-legends-patch-26-24-notes/",
+   "auto": true
+  }
+ ],
  "champions": [
   {
    "id": "Garen",
@@ -1348,5 +1378,5 @@
    ]
   }
  ],
- "checkedAt": "2026-12-08T04:16:59.173Z"
+ "checkedAt": "2026-12-09T04:48:30.359Z"
 }
